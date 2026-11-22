@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import type { App } from 'vue'
+import { catalogEn } from './catalogEn'
 import { en } from './en'
 
 export type Locale = 'de' | 'en'
@@ -32,6 +33,15 @@ export function setLocale(next: Locale): void {
   }
 }
 
+/**
+ * Übersetzt Texte der Beispieldaten (Gerichtnamen, Beschreibungen, Optionen). Anders als `t` gibt es keine
+ * Warnung, wenn ein Text fehlt: Eigennamen wie „Pizza Margherita“ bleiben absichtlich unübersetzt.
+ */
+export function tc(text: string | null | undefined): string {
+  if (!text) return ''
+  return locale.value === 'en' ? (catalogEn[text] ?? en[text] ?? text) : text
+}
+
 const warned = new Set<string>()
 
 /**
@@ -58,6 +68,7 @@ export function t(source: string, params?: Record<string, string | number | null
 export const i18nPlugin = {
   install(app: App) {
     app.config.globalProperties.$t = t
+    app.config.globalProperties.$tc = tc
     document.documentElement.lang = locale.value
   },
 }
@@ -65,5 +76,6 @@ export const i18nPlugin = {
 declare module 'vue' {
   interface ComponentCustomProperties {
     $t: typeof t
+    $tc: typeof tc
   }
 }

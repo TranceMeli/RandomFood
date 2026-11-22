@@ -63,7 +63,7 @@ const sections = computed(() =>
             <RatingBadge :rating="restaurant.rating" :count="restaurant.reviewCount" />
           </div>
           <p class="text-sm font-medium text-text-secondary">{{ restaurant.cuisineIds.map((id) => $t(getCuisine(id)?.name ?? '')).join(' · ') }}</p>
-          <p class="text-base text-text-secondary">{{ restaurant.description }}</p>
+          <p class="text-base text-text-secondary">{{ $tc(restaurant.description) }}</p>
           <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-secondary">
             <OpenStatus :status="restaurant.status" />
             <span class="inline-flex items-center gap-1.5"><Clock class="size-4" aria-hidden="true" /> {{ $t('{etaMin}–{etaMax} Min.', { etaMin: restaurant.etaMin, etaMax: restaurant.etaMax }) }}</span>
@@ -74,8 +74,8 @@ const sections = computed(() =>
             <summary class="cursor-pointer font-semibold text-cta hover:text-cta-hover">{{ $t('Öffnungszeiten und Kontakt') }}</summary>
             <dl class="mt-2 grid gap-x-6 gap-y-0.5 sm:grid-cols-[auto_1fr] sm:justify-start">
               <template v-for="h in restaurant.hours" :key="h.days">
-                <dt class="font-semibold text-secondary">{{ h.days }}</dt>
-                <dd>{{ h.time }}</dd>
+                <dt class="font-semibold text-secondary">{{ $tc(h.days) }}</dt>
+                <dd>{{ $tc(h.time) }}</dd>
               </template>
             </dl>
             <p class="mt-2 flex items-center gap-1.5"><MapPin class="size-4" aria-hidden="true" /> {{ restaurant.address }}</p>

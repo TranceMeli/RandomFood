@@ -8,6 +8,7 @@ import PlaceholderImage from '@/components/common/PlaceholderImage.vue'
 import QuantityStepper from '@/components/common/QuantityStepper.vue'
 import { useAddToCart } from '@/composables/useAddToCart'
 import { getRestaurant } from '@/data/catalog'
+import { tc } from '@/i18n'
 import { useFavoritesStore } from '@/stores/favorites'
 import type { Dish, OptionGroup } from '@/types'
 import { defaultSelection, dishToCartLine, selectedOptionIds, validateSelection } from '@/utils/cart'
@@ -32,7 +33,7 @@ const groupsEl = ref<HTMLElement | null>(null)
 
 const errors = computed(() => validateSelection(props.dish, selection))
 const line = computed(() => dishToCartLine(props.dish, selectedOptionIds(selection), quantity.value, note.value))
-const summary = computed(() => [...line.value.optionNames, note.value.trim() && `„${note.value.trim()}“`].filter(Boolean).join(', '))
+const summary = computed(() => [...line.value.optionNames.map(tc), note.value.trim() && `„${note.value.trim()}“`].filter(Boolean).join(', '))
 
 const isChosen = (g: OptionGroup, id: string) => selection[g.id]?.includes(id) ?? false
 
@@ -63,14 +64,14 @@ async function add() {
 </script>
 
 <template>
-  <AppModal :title="dish.name" @close="emit('close')">
+  <AppModal :title="$tc(dish.name)" @close="emit('close')">
     <div class="h-48">
       <PlaceholderImage :hue="restaurant?.hue ?? 20" :emoji="COURSE_EMOJI[dish.course]" size="lg" />
     </div>
     <div class="space-y-5 p-6">
       <div>
         <div class="flex items-start justify-between gap-3">
-          <h2 class="text-xl font-bold text-secondary">{{ dish.name }}</h2>
+          <h2 class="text-xl font-bold text-secondary">{{ $tc(dish.name) }}</h2>
           <button
             type="button"
             class="grid size-11 shrink-0 place-items-center text-text-muted hover:text-cta"
@@ -86,7 +87,7 @@ async function add() {
           <span class="text-lg font-bold text-text-primary">{{ dish.optionGroups.some((g) => g.options.some((o) => o.price > 0)) ? 'ab ' : '' }}{{ formatPrice(dish.price) }}</span>
           <DietBadge :diet="dish.diet" />
         </div>
-        <p class="mt-3 text-base text-text-secondary">{{ dish.description }}</p>
+        <p class="mt-3 text-base text-text-secondary">{{ $tc(dish.description) }}</p>
       </div>
 
       <section aria-labelledby="allergens-heading">
@@ -109,7 +110,7 @@ async function add() {
       <div v-if="canOrder" ref="groupsEl" class="space-y-5">
         <fieldset v-for="g in dish.optionGroups" :key="g.id" :data-invalid="attempted && !!errors[g.id]" class="space-y-1">
           <legend class="flex w-full items-center justify-between gap-2 text-base font-semibold text-secondary">
-            {{ g.name }}
+            {{ $tc(g.name) }}
             <span
               class="rounded-full px-2.5 py-0.5 text-xs font-semibold"
               :class="g.required ? 'bg-primary-light text-cta-hover' : 'bg-surface-2 text-text-secondary'"
@@ -147,7 +148,7 @@ async function add() {
                 :disabled="!isChosen(g, o.id) && (selection[g.id]?.length ?? 0) >= g.maxSelect"
                 @change="choose(g, o.id)"
               />
-              <span class="flex-1 text-base">{{ o.name }}</span>
+              <span class="flex-1 text-base">{{ $tc(o.name) }}</span>
               <span class="text-sm" :class="o.price > 0 ? 'font-semibold text-text-primary' : 'text-text-secondary'">
                 {{ priceHint(o.price) }}
               </span>

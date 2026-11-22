@@ -584,4 +584,5 @@ export const en: Record<string, string> = {
   "Zeit und Zahlung": "Time and payment",
   "Prüfen und bestellen": "Review and order",
   "Adressen": "Addresses",
+  "Gericht": "Dish",
 }

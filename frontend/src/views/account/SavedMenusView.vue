@@ -87,7 +87,7 @@ onMounted(load)
           <p class="font-bold">{{ formatPrice(m.total) }}</p>
         </div>
         <ul class="mt-2 space-y-0.5 text-sm text-text-secondary">
-          <li v-for="i in m.items" :key="i.course"><span class="text-text-muted">{{ $t(COURSE_LABELS[i.course]) }}:</span> {{ i.name }}</li>
+          <li v-for="i in m.items" :key="i.course"><span class="text-text-muted">{{ $t(COURSE_LABELS[i.course]) }}:</span> {{ $tc(i.name) }}</li>
         </ul>
         <p v-if="!orderable(m)" class="mt-2 text-xs text-warning">{{ $t('Ein Gericht dieses Menüs gibt es nicht mehr.') }}</p>
         <div class="mt-3 flex gap-2">

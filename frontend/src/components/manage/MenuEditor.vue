@@ -113,10 +113,10 @@ watch(() => props.restaurant, load, { immediate: true })
         <li v-for="d in s.dishes" :key="d.id" class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3" :class="d.isAvailable ? '' : 'bg-surface-2/60'">
           <div class="min-w-0 flex-1">
             <p class="flex flex-wrap items-center gap-2 font-semibold text-secondary" :class="d.isAvailable ? '' : 'text-text-muted line-through'">
-              {{ d.name }} <DietBadge :diet="d.diet" />
+              {{ $tc(d.name) }} <DietBadge :diet="d.diet" />
               <span v-if="!d.allergenInfoComplete" class="rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning no-underline">{{ $t('Allergene ungeprüft') }}</span>
             </p>
-            <p class="truncate text-xs text-text-muted">{{ d.description }}</p>
+            <p class="truncate text-xs text-text-muted">{{ $tc(d.description) }}</p>
           </div>
           <label class="flex items-center gap-1 text-sm">
             <span class="sr-only">{{ $t('Preis von {name}', { name: d.name }) }}</span>

@@ -195,11 +195,11 @@ watch(reference, refresh)
       <h2 class="mb-3 font-bold text-secondary">{{ $t('Deine Bestellung') }}</h2>
       <ul class="space-y-3 text-sm">
         <li v-for="i in order.items" :key="i.id">
-          <div class="flex justify-between gap-3"><span>{{ i.quantity }}× {{ i.name }}</span><span>{{ formatPrice(i.lineTotal) }}</span></div>
+          <div class="flex justify-between gap-3"><span>{{ i.quantity }}× {{ $tc(i.name) }}</span><span>{{ formatPrice(i.lineTotal) }}</span></div>
           <ul v-if="i.components.length" class="text-text-secondary">
-            <li v-for="c in i.components" :key="c.course">{{ $t(COURSE_LABELS[c.course]) }}: {{ c.name }}<span v-if="c.choice"> ({{ c.choice }})</span></li>
+            <li v-for="c in i.components" :key="c.course">{{ $t(COURSE_LABELS[c.course]) }}: {{ $tc(c.name) }}<span v-if="c.choice"> ({{ $tc(c.choice) }})</span></li>
           </ul>
-          <p v-if="i.options.length" class="text-text-secondary">{{ i.options.map((o) => o.name).join(', ') }}</p>
+          <p v-if="i.options.length" class="text-text-secondary">{{ i.options.map((o) => $tc(o.name)).join(', ') }}</p>
           <p v-if="i.note" class="text-text-secondary">{{ $t('Anmerkung: „{note}“', { note: i.note }) }}</p>
         </li>
       </ul>

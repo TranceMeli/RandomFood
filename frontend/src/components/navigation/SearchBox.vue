@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@/i18n'
+import { t, tc } from '@/i18n'
 import { Pizza, Search, Store, UtensilsCrossed } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import { useRouter, type RouteLocationRaw } from 'vue-router'
@@ -39,15 +39,15 @@ const suggestions = computed<Suggestion[]>(() => {
   const restaurants = catalog.restaurants
     .filter((r) => norm(r.name).includes(q))
     .slice(0, 3)
-    .map<Suggestion>((r) => ({ key: `r-${r.id}`, kind: 'restaurant', label: r.name, hint: 'Restaurant', to: `/restaurants/${r.id}` }))
+    .map<Suggestion>((r) => ({ key: `r-${r.id}`, kind: 'restaurant', label: r.name, hint: t('Restaurant'), to: `/restaurants/${r.id}` }))
   const dishes = catalog.dishes
     .filter((d) => norm(d.name).includes(q))
     .slice(0, 4)
     .map<Suggestion>((d) => ({
       key: `d-${d.id}`,
       kind: 'dish',
-      label: d.name,
-      hint: catalog.restaurants.find((r) => r.id === d.restaurantId)?.name ?? 'Gericht',
+      label: tc(d.name),
+      hint: catalog.restaurants.find((r) => r.id === d.restaurantId)?.name ?? t('Gericht'),
       to: { path: `/restaurants/${d.restaurantId}`, query: { search: d.name } },
     }))
   return [...cuisines, ...restaurants, ...dishes]

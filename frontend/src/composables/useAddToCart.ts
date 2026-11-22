@@ -1,4 +1,4 @@
-import { t } from '@/i18n'
+import { t, tc } from '@/i18n'
 import { useCartStore } from '@/stores/cart'
 import { useMenuGeneratorStore } from '@/stores/menuGenerator'
 import type { Dish } from '@/types'
@@ -13,7 +13,7 @@ export function useAddToCart() {
 
   function addDish(dish: Dish, optionIds: string[] = [], quantity = 1, note = ''): boolean {
     const added = cart.add(dishToCartLine(dish, optionIds, quantity, note))
-    if (added) show(t('{name} zum Warenkorb hinzugefügt', { name: dish.name }))
+    if (added) show(t('{name} zum Warenkorb hinzugefügt', { name: tc(dish.name) }))
     return added
   }
 

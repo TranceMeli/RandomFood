@@ -34,15 +34,15 @@ onMounted(() => cart.refreshQuote())
         <li v-for="line in cart.lines" :key="line.key" class="rounded-2xl border border-border bg-surface p-4 shadow-card">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <h2 class="font-bold text-secondary">{{ line.name }}</h2>
+              <h2 class="font-bold text-secondary">{{ $tc(line.name) }}</h2>
               <p v-if="cart.unavailableKeys.has(line.key)" class="mt-0.5 flex items-center gap-1 text-sm font-semibold text-danger" role="alert">
                 <TriangleAlert class="size-4" /> {{ $t('Nicht mehr verfügbar – bitte entfernen') }}
               </p>
-              <p v-if="line.optionNames.length" class="text-sm text-text-secondary">{{ line.optionNames.join(', ') }}</p>
+              <p v-if="line.optionNames.length" class="text-sm text-text-secondary">{{ line.optionNames.map((n) => $tc(n)).join(', ') }}</p>
               <p v-if="line.note" class="text-sm text-text-secondary">{{ $t('Anmerkung: „{note}“', { note: line.note }) }}</p>
               <ul v-if="line.components" class="mt-1 space-y-0.5 text-sm text-text-secondary">
                 <li v-for="c in line.components" :key="c.course" class="flex justify-between gap-4">
-                  <span>{{ $t(COURSE_LABELS[c.course]) }}: {{ c.name }}</span>
+                  <span>{{ $t(COURSE_LABELS[c.course]) }}: {{ $tc(c.name) }}</span>
                   <span class="text-text-muted">{{ formatPrice(c.price) }}</span>
                 </li>
               </ul>

@@ -27,7 +27,7 @@ onMounted(() => cart.refreshQuote())
       <ul class="mt-3 divide-y divide-divider">
         <li v-for="line in cart.lines" :key="line.key" class="py-2.5">
           <div class="flex justify-between gap-2 text-sm">
-            <span class="font-semibold text-text-primary">{{ line.name }}</span>
+            <span class="font-semibold text-text-primary">{{ $tc(line.name) }}</span>
             <span class="shrink-0">{{ formatPrice(line.unitPrice * line.quantity) }}</span>
           </div>
           <p v-if="line.optionNames.length || line.note" class="text-xs text-text-secondary">

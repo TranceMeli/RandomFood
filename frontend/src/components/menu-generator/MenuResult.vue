@@ -76,15 +76,15 @@ const iconButton =
           </div>
           <div class="flex min-w-0 flex-1 flex-col">
             <p class="text-xs font-semibold uppercase tracking-wide text-text-muted">{{ $t(COURSE_LABELS[slot.course]) }}</p>
-            <h3 class="font-bold text-secondary">{{ slot.dish.name }}</h3>
-            <p class="line-clamp-2 text-sm text-text-secondary">{{ slot.dish.description }}</p>
+            <h3 class="font-bold text-secondary">{{ $tc(slot.dish.name) }}</h3>
+            <p class="line-clamp-2 text-sm text-text-secondary">{{ $tc(slot.dish.description) }}</p>
             <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
               <div class="flex items-center gap-2">
                 <span class="font-bold">{{ formatPrice(slot.dish.price) }}</span>
                 <DietBadge :diet="slot.dish.diet" />
               </div>
               <div class="-mr-1 flex items-center">
-                <button type="button" :class="iconButton" :aria-label="$t('Details zu {name}', { name: slot.dish.name })" @click="emit('open-dish', slot.dish)"><Info class="size-5" /></button>
+                <button type="button" :class="iconButton" :aria-label="$t('Details zu {name}', { name: $tc(slot.dish.name) })" @click="emit('open-dish', slot.dish)"><Info class="size-5" /></button>
                 <button
                   type="button"
                   :class="iconButton"
@@ -93,7 +93,7 @@ const iconButton =
                 >
                   <Heart class="size-5" :class="favorites.isFavorite(slot.dish.id) ? 'fill-cta text-cta' : ''" />
                 </button>
-                <button type="button" :class="iconButton" :disabled="generator.busy" :aria-label="$t('{name} nicht mehr vorschlagen', { name: slot.dish.name })" @click="generator.excludeDish(slot.dish.id, slot.course)"><Ban class="size-5" /></button>
+                <button type="button" :class="iconButton" :disabled="generator.busy" :aria-label="$t('{name} nicht mehr vorschlagen', { name: $tc(slot.dish.name) })" @click="generator.excludeDish(slot.dish.id, slot.course)"><Ban class="size-5" /></button>
                 <button
                   type="button"
                   :class="[iconButton, slot.locked ? 'text-cta' : '']"

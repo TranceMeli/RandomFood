@@ -105,7 +105,7 @@ onMounted(async () => {
           </div>
           <ul class="mt-3 space-y-1 text-sm text-text-secondary">
             <li v-for="slot in s.menu.slots" :key="slot.course" class="flex gap-2">
-              <span aria-hidden="true">{{ COURSE_EMOJI[slot.course] }}</span> {{ slot.dish.name }}
+              <span aria-hidden="true">{{ COURSE_EMOJI[slot.course] }}</span> {{ $tc(slot.dish.name) }}
             </li>
           </ul>
         </RouterLink>

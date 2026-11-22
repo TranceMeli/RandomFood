@@ -18,13 +18,13 @@ const favorites = useFavoritesStore()
     class="flex gap-3 rounded-2xl border border-border bg-surface p-3 shadow-card"
     :class="{ 'opacity-60': !dish.available }"
   >
-    <button type="button" class="size-24 shrink-0 overflow-hidden rounded-xl" :aria-label="$t('Details zu {name}', { name: dish.name })" @click="emit('open', dish)">
+    <button type="button" class="size-24 shrink-0 overflow-hidden rounded-xl" :aria-label="$t('Details zu {name}', { name: $tc(dish.name) })" @click="emit('open', dish)">
       <PlaceholderImage :hue="getRestaurant(dish.restaurantId)?.hue ?? 20" :emoji="COURSE_EMOJI[dish.course]" size="sm" />
     </button>
     <div class="flex min-w-0 flex-1 flex-col">
       <div class="flex items-start justify-between gap-2">
         <button type="button" class="text-left font-bold text-secondary hover:text-cta" @click="emit('open', dish)">
-          {{ dish.name }}
+          {{ $tc(dish.name) }}
         </button>
         <button
           type="button"
@@ -37,7 +37,7 @@ const favorites = useFavoritesStore()
         </button>
       </div>
       <p v-if="showRestaurant" class="text-xs text-text-muted">{{ getRestaurant(dish.restaurantId)?.name }}</p>
-      <p class="mt-0.5 line-clamp-2 text-base text-text-secondary">{{ dish.description }}</p>
+      <p class="mt-0.5 line-clamp-2 text-base text-text-secondary">{{ $tc(dish.description) }}</p>
       <div class="mt-auto flex items-center justify-between pt-2">
         <div class="flex items-center gap-2">
           <span class="font-bold text-text-primary">{{ formatPrice(dish.price) }}</span>
@@ -48,7 +48,7 @@ const favorites = useFavoritesStore()
           v-else
           type="button"
           class="grid size-9 place-items-center rounded-full bg-cta text-white transition-colors hover:bg-cta-hover"
-          :aria-label="$t('{name} auswählen', { name: dish.name })"
+          :aria-label="$t('{name} auswählen', { name: $tc(dish.name) })"
           @click="emit('open', dish)"
         >
           <Plus class="size-5" />

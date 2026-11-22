@@ -105,7 +105,7 @@ watch([status, () => props.scope, () => props.restaurant], () => {
         </div>
         <ul class="mt-2 text-sm text-text-secondary">
           <li v-for="i in o.items" :key="i.id">
-            {{ i.quantity }}× {{ i.name }}<span v-if="i.options.length"> ({{ i.options.map((x) => x.name).join(', ') }})</span>
+            {{ i.quantity }}× {{ $tc(i.name) }}<span v-if="i.options.length"> ({{ i.options.map((x) => $tc(x.name)).join(', ') }})</span>
             <span v-if="i.note" class="font-medium text-text-primary"> {{ $t('· Anmerkung: „{note}“', { note: i.note }) }}</span>
           </li>
         </ul>

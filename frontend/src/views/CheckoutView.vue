@@ -314,7 +314,7 @@ const scheduledLabel = computed(() =>
             <ul class="divide-y divide-divider border-t border-divider text-sm">
               <li v-for="l in cart.lines" :key="l.key" class="flex justify-between gap-3 py-2" :class="cart.unavailableKeys.has(l.key) ? 'text-danger' : ''">
                 <span>
-                  {{ l.quantity }}× {{ l.name }}<span v-if="cart.unavailableKeys.has(l.key)"> {{ $t('(nicht verfügbar)') }}</span>
+                  {{ l.quantity }}× {{ $tc(l.name) }}<span v-if="cart.unavailableKeys.has(l.key)"> {{ $t('(nicht verfügbar)') }}</span>
                   <span v-if="l.optionNames.length || l.note" class="block text-text-secondary">{{ [...l.optionNames, l.note && `„${l.note}“`].filter(Boolean).join(', ') }}</span>
                 </span>
                 <span class="shrink-0">{{ formatPrice(l.unitPrice * l.quantity) }}</span>
@@ -351,7 +351,7 @@ const scheduledLabel = computed(() =>
         <p class="text-sm text-text-secondary">{{ cart.restaurant?.name }}</p>
         <ul class="mt-3 space-y-1.5 text-sm">
           <li v-for="l in cart.lines" :key="l.key" class="flex justify-between gap-3">
-            <span>{{ l.quantity }}× {{ l.name }}</span>
+            <span>{{ l.quantity }}× {{ $tc(l.name) }}</span>
             <span class="shrink-0">{{ formatPrice(l.unitPrice * l.quantity) }}</span>
           </li>
         </ul>

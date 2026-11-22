@@ -52,7 +52,7 @@ test('Bestellung und Dashboard', async ({ page, browser }) => {
   await page.getByLabel(/^Name/).fill('Erika Muster')
   await page.getByLabel(/^Email/).fill('erika@example.com')
   await page.getByLabel(/^Phone/).fill('0301234567')
-  await page.getByLabel(/^Street/).fill('Teststraße 1')
+  await page.getByLabel(/^Street/).fill('Example Street 1')
   await page.getByLabel(/^Postcode/).fill('10115')
   await page.getByLabel(/^City/).fill('Berlin')
   await page.getByRole('button', { name: 'Continue to time and payment' }).click()

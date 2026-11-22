@@ -12,8 +12,9 @@ import {
   STATUS_ACTION_LABELS,
   WEEKDAY_LABELS,
 } from '@/utils/labels'
+import { catalogEn } from './catalogEn'
 import { en } from './en'
-import { locale, setLocale, t } from './index'
+import { locale, setLocale, t, tc } from './index'
 import { translateServerMessage } from './serverMessages'
 
 const SRC = join(process.cwd(), 'src')
@@ -87,5 +88,33 @@ describe('Übersetzungen', () => {
     expect(translateServerMessage('Erhöhe das Budget auf mindestens 25 €.')).toBe('Raise the budget to at least €25.')
     setLocale('de')
     expect(translateServerMessage('Morgen ab 11:00')).toBe('Morgen ab 11:00')
+  })
+
+  it('Beispieldaten (Beschreibungen, deutsche Gerichtnamen, Optionen) sind übersetzt', () => {
+    const fixture = JSON.parse(readFileSync(join(process.cwd(), '../backend/catalog/fixtures/demo_catalog.json'), 'utf-8')) as {
+      restaurants: { description: string }[]
+      dishes: { name: string; description: string; optionGroups: { name: string; options: { name: string }[] }[] }[]
+    }
+    const missing: string[] = []
+    const check = (text: string) => {
+      if (!(text in catalogEn) && !(text in en)) missing.push(text)
+    }
+    fixture.restaurants.forEach((r) => check(r.description))
+    for (const dish of fixture.dishes) {
+      check(dish.description)
+      dish.optionGroups.forEach((g) => {
+        check(g.name)
+        g.options.forEach((o) => check(o.name))
+      })
+    }
+    expect(missing).toEqual([])
+  })
+
+  it('übersetzt Beispieldaten nur auf Englisch und ohne Warnung für Eigennamen', () => {
+    expect(tc('Linsensuppe')).toBe('Linsensuppe')
+    setLocale('en')
+    expect(tc('Linsensuppe')).toBe('Lentil soup')
+    expect(tc('Pizza Margherita')).toBe('Pizza Margherita')
+    expect(tc(undefined)).toBe('')
   })
 })
