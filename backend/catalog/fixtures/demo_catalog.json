@@ -1,0 +1,2442 @@
+{
+  "cuisines": [
+    {
+      "id": "italian",
+      "name": "Italienisch",
+      "emoji": "🍕",
+      "hue": 12
+    },
+    {
+      "id": "asian",
+      "name": "Asiatisch",
+      "emoji": "🍜",
+      "hue": 28
+    },
+    {
+      "id": "mexican",
+      "name": "Mexikanisch",
+      "emoji": "🌮",
+      "hue": 45
+    },
+    {
+      "id": "greek",
+      "name": "Griechisch",
+      "emoji": "🥙",
+      "hue": 200
+    },
+    {
+      "id": "indian",
+      "name": "Indisch",
+      "emoji": "🍛",
+      "hue": 35
+    },
+    {
+      "id": "american",
+      "name": "Amerikanisch",
+      "emoji": "🍔",
+      "hue": 5
+    },
+    {
+      "id": "mediterranean",
+      "name": "Mediterran",
+      "emoji": "🫒",
+      "hue": 95
+    },
+    {
+      "id": "oriental",
+      "name": "Orientalisch",
+      "emoji": "🧆",
+      "hue": 20
+    },
+    {
+      "id": "german",
+      "name": "Deutsch",
+      "emoji": "🥨",
+      "hue": 40
+    },
+    {
+      "id": "international",
+      "name": "International",
+      "emoji": "🌍",
+      "hue": 160
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "bella-italia",
+      "name": "Bella Italia",
+      "description": "Holzofenpizza, hausgemachte Pasta und klassische Dolci nach Rezepten aus Norditalien.",
+      "cuisineIds": [
+        "italian"
+      ],
+      "address": "Musterstraße 12, 10115 Berlin",
+      "phone": "030 5550 1001",
+      "status": {
+        "isOpen": true,
+        "openUntil": "22:00",
+        "nextOpen": null
+      },
+      "rating": 4.7,
+      "reviewCount": 312,
+      "deliveryFee": 2.49,
+      "etaMin": 25,
+      "etaMax": 40,
+      "minOrder": 15,
+      "hours": [
+        {
+          "days": "Mo – Do",
+          "time": "11:00 – 22:00"
+        },
+        {
+          "days": "Fr – Sa",
+          "time": "11:00 – 23:00"
+        },
+        {
+          "days": "So",
+          "time": "12:00 – 21:00"
+        }
+      ],
+      "hue": 12,
+      "emoji": "🍕"
+    },
+    {
+      "id": "wok-and-roll",
+      "name": "Wok & Roll",
+      "description": "Pan-asiatische Küche: Ramen, Currys, Gyoza und Wok-Gerichte aus Japan, Thailand und Korea.",
+      "cuisineIds": [
+        "asian"
+      ],
+      "address": "Beispielallee 8, 10117 Berlin",
+      "phone": "030 5550 1002",
+      "status": {
+        "isOpen": true,
+        "openUntil": "22:00",
+        "nextOpen": null
+      },
+      "rating": 4.5,
+      "reviewCount": 198,
+      "deliveryFee": 1.99,
+      "etaMin": 20,
+      "etaMax": 35,
+      "minOrder": 12,
+      "hours": [
+        {
+          "days": "Mo – Do",
+          "time": "11:00 – 22:00"
+        },
+        {
+          "days": "Fr – Sa",
+          "time": "11:00 – 23:00"
+        },
+        {
+          "days": "So",
+          "time": "12:00 – 21:00"
+        }
+      ],
+      "hue": 28,
+      "emoji": "🍜"
+    },
+    {
+      "id": "el-camino",
+      "name": "El Camino",
+      "description": "Mexikanische Straßenküche mit Tacos, Enchiladas und frisch gemachter Guacamole.",
+      "cuisineIds": [
+        "mexican"
+      ],
+      "address": "Teststraße 3, 10119 Berlin",
+      "phone": "030 5550 1003",
+      "status": {
+        "isOpen": true,
+        "openUntil": "22:00",
+        "nextOpen": null
+      },
+      "rating": 4.6,
+      "reviewCount": 241,
+      "deliveryFee": 2.99,
+      "etaMin": 30,
+      "etaMax": 45,
+      "minOrder": 15,
+      "hours": [
+        {
+          "days": "Mo – Do",
+          "time": "11:00 – 22:00"
+        },
+        {
+          "days": "Fr – Sa",
+          "time": "11:00 – 23:00"
+        },
+        {
+          "days": "So",
+          "time": "12:00 – 21:00"
+        }
+      ],
+      "hue": 45,
+      "emoji": "🌮"
+    },
+    {
+      "id": "olive-garden-kitchen",
+      "name": "Olive Garden Kitchen",
+      "description": "Mezze, Grillgerichte und Ofenküche rund ums Mittelmeer – von Griechenland bis in den Libanon.",
+      "cuisineIds": [
+        "mediterranean",
+        "greek",
+        "oriental"
+      ],
+      "address": "Demoweg 21, 10178 Berlin",
+      "phone": "030 5550 1004",
+      "status": {
+        "isOpen": true,
+        "openUntil": "22:00",
+        "nextOpen": null
+      },
+      "rating": 4.8,
+      "reviewCount": 176,
+      "deliveryFee": 0,
+      "etaMin": 25,
+      "etaMax": 40,
+      "minOrder": 18,
+      "hours": [
+        {
+          "days": "Mo – Do",
+          "time": "11:00 – 22:00"
+        },
+        {
+          "days": "Fr – Sa",
+          "time": "11:00 – 23:00"
+        },
+        {
+          "days": "So",
+          "time": "12:00 – 21:00"
+        }
+      ],
+      "hue": 95,
+      "emoji": "🫒"
+    },
+    {
+      "id": "spice-house",
+      "name": "Spice House",
+      "description": "Nordindische Currys, Tandoori und Biryani – von mild bis scharf.",
+      "cuisineIds": [
+        "indian"
+      ],
+      "address": "Probeplatz 5, 10243 Berlin",
+      "phone": "030 5550 1005",
+      "status": {
+        "isOpen": true,
+        "openUntil": "22:00",
+        "nextOpen": null
+      },
+      "rating": 4.6,
+      "reviewCount": 289,
+      "deliveryFee": 1.99,
+      "etaMin": 30,
+      "etaMax": 45,
+      "minOrder": 14,
+      "hours": [
+        {
+          "days": "Mo – Do",
+          "time": "11:00 – 22:00"
+        },
+        {
+          "days": "Fr – Sa",
+          "time": "11:00 – 23:00"
+        },
+        {
+          "days": "So",
+          "time": "12:00 – 21:00"
+        }
+      ],
+      "hue": 35,
+      "emoji": "🍛"
+    },
+    {
+      "id": "zur-linde",
+      "name": "Zur Linde",
+      "description": "Deftige deutsche Hausmannskost: Schnitzel, Rouladen, Spätzle und Süßes aus der Pfanne.",
+      "cuisineIds": [
+        "german"
+      ],
+      "address": "Lindenstraße 40, 10969 Berlin",
+      "phone": "030 5550 1006",
+      "status": {
+        "isOpen": true,
+        "openUntil": "22:00",
+        "nextOpen": null
+      },
+      "rating": 4.4,
+      "reviewCount": 154,
+      "deliveryFee": 2.49,
+      "etaMin": 35,
+      "etaMax": 50,
+      "minOrder": 15,
+      "hours": [
+        {
+          "days": "Di – Sa",
+          "time": "11:30 – 22:00"
+        },
+        {
+          "days": "So",
+          "time": "11:30 – 20:00"
+        },
+        {
+          "days": "Mo",
+          "time": "Ruhetag"
+        }
+      ],
+      "hue": 40,
+      "emoji": "🥨"
+    },
+    {
+      "id": "burger-barn",
+      "name": "Burger Barn",
+      "description": "Burger, BBQ und Comfort Food im amerikanischen Diner-Stil.",
+      "cuisineIds": [
+        "american",
+        "international"
+      ],
+      "address": "Beispielring 17, 10247 Berlin",
+      "phone": "030 5550 1007",
+      "status": {
+        "isOpen": true,
+        "openUntil": "22:00",
+        "nextOpen": null
+      },
+      "rating": 4.3,
+      "reviewCount": 420,
+      "deliveryFee": 0,
+      "etaMin": 20,
+      "etaMax": 35,
+      "minOrder": 12,
+      "hours": [
+        {
+          "days": "Mo – Do",
+          "time": "11:00 – 22:00"
+        },
+        {
+          "days": "Fr – Sa",
+          "time": "11:00 – 23:00"
+        },
+        {
+          "days": "So",
+          "time": "12:00 – 21:00"
+        }
+      ],
+      "hue": 5,
+      "emoji": "🍔"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "bella-italia-bruschetta-al-pomodoro",
+      "restaurantId": "bella-italia",
+      "name": "Bruschetta al Pomodoro",
+      "description": "Geröstetes Ciabatta mit Tomaten, Basilikum und Olivenöl.",
+      "price": 6.9,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-caprese",
+      "restaurantId": "bella-italia",
+      "name": "Caprese",
+      "description": "Tomaten, Büffelmozzarella und frisches Basilikum.",
+      "price": 8.5,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-vitello-tonnato",
+      "restaurantId": "bella-italia",
+      "name": "Vitello Tonnato",
+      "description": "Dünn geschnittenes Kalbfleisch mit Thunfischcreme und Kapern.",
+      "price": 11.9,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "fish",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-minestrone",
+      "restaurantId": "bella-italia",
+      "name": "Minestrone",
+      "description": "Italienische Gemüsesuppe mit Bohnen und Pasta.",
+      "price": 6.5,
+      "course": "soup",
+      "diet": "vegan",
+      "allergens": [
+        "gluten",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-tortellini-in-brodo",
+      "restaurantId": "bella-italia",
+      "name": "Tortellini in Brodo",
+      "description": "Gefüllte Tortellini in kräftiger Rinderbrühe.",
+      "price": 7.9,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-pizza-margherita",
+      "restaurantId": "bella-italia",
+      "name": "Pizza Margherita",
+      "description": "Holzofenpizza mit San-Marzano-Tomaten, Mozzarella und Basilikum.",
+      "price": 10.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": [
+        {
+          "name": "Extras",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "id": "extra-cheese",
+              "name": "Extra Käse",
+              "price": 1.5,
+              "isDefault": false
+            },
+            {
+              "id": "buffalo",
+              "name": "Büffelmozzarella",
+              "price": 2.5,
+              "isDefault": false
+            }
+          ],
+          "id": "1"
+        }
+      ]
+    },
+    {
+      "id": "bella-italia-pizza-salami",
+      "restaurantId": "bella-italia",
+      "name": "Pizza Salami",
+      "description": "Holzofenpizza mit Salami, Tomaten und Mozzarella.",
+      "price": 11.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": [
+        {
+          "name": "Größe",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "klein-26-cm",
+              "name": "Klein (26 cm)",
+              "price": 0,
+              "isDefault": true
+            },
+            {
+              "id": "gross-32-cm",
+              "name": "Groß (32 cm)",
+              "price": 3,
+              "isDefault": false
+            }
+          ],
+          "id": "1"
+        },
+        {
+          "name": "Extras",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "id": "extra-cheese",
+              "name": "Extra Käse",
+              "price": 1.5,
+              "isDefault": false
+            },
+            {
+              "id": "buffalo",
+              "name": "Büffelmozzarella",
+              "price": 2.5,
+              "isDefault": false
+            }
+          ],
+          "id": "2"
+        }
+      ]
+    },
+    {
+      "id": "bella-italia-spaghetti-bolognese",
+      "restaurantId": "bella-italia",
+      "name": "Spaghetti Bolognese",
+      "description": "Spaghetti mit langsam geschmortem Rinderragù.",
+      "price": 12.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-pasta-carbonara",
+      "restaurantId": "bella-italia",
+      "name": "Pasta Carbonara",
+      "description": "Rigatoni mit Guanciale, Eigelb und Pecorino.",
+      "price": 13.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-lasagne",
+      "restaurantId": "bella-italia",
+      "name": "Lasagne",
+      "description": "Hausgemachte Lasagne mit Ragù und Béchamel.",
+      "price": 13.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-risotto-ai-funghi",
+      "restaurantId": "bella-italia",
+      "name": "Risotto ai Funghi",
+      "description": "Cremiges Risotto mit Steinpilzen und Parmesan.",
+      "price": 14.5,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-gnocchi-al-pomodoro",
+      "restaurantId": "bella-italia",
+      "name": "Gnocchi al Pomodoro",
+      "description": "Kartoffelgnocchi in Tomatensauce mit Basilikum.",
+      "price": 12.5,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-penne-arrabbiata",
+      "restaurantId": "bella-italia",
+      "name": "Penne Arrabbiata",
+      "description": "Penne in scharfer Tomatensauce mit Knoblauch.",
+      "price": 10.9,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-saltimbocca-alla-romana",
+      "restaurantId": "bella-italia",
+      "name": "Saltimbocca alla Romana",
+      "description": "Kalbsschnitzel mit Salbei und Prosciutto.",
+      "price": 17.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": false,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-tiramisu",
+      "restaurantId": "bella-italia",
+      "name": "Tiramisù",
+      "description": "Klassisches Tiramisù mit Mascarpone und Espresso.",
+      "price": 6.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-panna-cotta",
+      "restaurantId": "bella-italia",
+      "name": "Panna Cotta",
+      "description": "Vanille-Panna-Cotta mit Beerenfruchtsauce.",
+      "price": 6.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-gelato-3-kugeln",
+      "restaurantId": "bella-italia",
+      "name": "Gelato (3 Kugeln)",
+      "description": "Drei Kugeln Eis nach Wahl.",
+      "price": 5.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "bella-italia-sorbetto-al-limone",
+      "restaurantId": "bella-italia",
+      "name": "Sorbetto al Limone",
+      "description": "Erfrischendes Zitronensorbet.",
+      "price": 5.5,
+      "course": "dessert",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-gyoza-6-stuck",
+      "restaurantId": "wok-and-roll",
+      "name": "Gyoza (6 Stück)",
+      "description": "Gebratene Teigtaschen mit Schweinefleisch und Ingwer.",
+      "price": 7.5,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-sommerrollen",
+      "restaurantId": "wok-and-roll",
+      "name": "Sommerrollen",
+      "description": "Reispapierrollen mit Gemüse und Erdnuss-Dip.",
+      "price": 6.9,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [
+        "nuts",
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-edamame",
+      "restaurantId": "wok-and-roll",
+      "name": "Edamame",
+      "description": "Gedämpfte Sojabohnen mit Meersalz.",
+      "price": 4.9,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-satay-spie-e",
+      "restaurantId": "wok-and-roll",
+      "name": "Satay-Spieße",
+      "description": "Hähnchenspieße mit Erdnusssauce.",
+      "price": 8.9,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "nuts",
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-miso-suppe",
+      "restaurantId": "wok-and-roll",
+      "name": "Miso-Suppe",
+      "description": "Misobrühe mit Tofu, Wakame und Frühlingszwiebeln.",
+      "price": 4.9,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "soy",
+        "fish"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-tom-kha-gai",
+      "restaurantId": "wok-and-roll",
+      "name": "Tom Kha Gai",
+      "description": "Thailändische Kokossuppe mit Hähnchen und Galgant.",
+      "price": 7.9,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "fish"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-pho-bo",
+      "restaurantId": "wok-and-roll",
+      "name": "Pho Bo",
+      "description": "Vietnamesische Rindernudelsuppe mit frischen Kräutern.",
+      "price": 9.9,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "soy",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-pad-thai",
+      "restaurantId": "wok-and-roll",
+      "name": "Pad Thai",
+      "description": "Gebratene Reisnudeln mit Garnelen, Ei und Erdnüssen.",
+      "price": 13.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "nuts",
+        "egg",
+        "soy",
+        "shellfish"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-ramen-shoyu",
+      "restaurantId": "wok-and-roll",
+      "name": "Ramen Shoyu",
+      "description": "Weizennudeln in Sojabrühe mit Chashu und Ei.",
+      "price": 14.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "soy",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-green-curry-gemuse",
+      "restaurantId": "wok-and-roll",
+      "name": "Green Curry Gemüse",
+      "description": "Thai-Curry mit Kokosmilch, Bambus und Gemüse.",
+      "price": 12.9,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-teriyaki-hahnchen",
+      "restaurantId": "wok-and-roll",
+      "name": "Teriyaki-Hähnchen",
+      "description": "Gegrilltes Hähnchen mit Teriyaki-Glasur und Reis.",
+      "price": 14.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "soy",
+        "gluten",
+        "sesame"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-mapo-tofu",
+      "restaurantId": "wok-and-roll",
+      "name": "Mapo Tofu",
+      "description": "Scharfer Tofu in Szechuan-Sauce mit Reis.",
+      "price": 12.5,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-bibimbap",
+      "restaurantId": "wok-and-roll",
+      "name": "Bibimbap",
+      "description": "Koreanische Reisschale mit Rindfleisch, Gemüse und Spiegelei.",
+      "price": 13.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "soy",
+        "egg",
+        "sesame"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": [
+        {
+          "name": "Extras",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "extra-egg",
+              "name": "Extra Ei",
+              "price": 1,
+              "isDefault": false
+            }
+          ],
+          "id": "1"
+        }
+      ]
+    },
+    {
+      "id": "wok-and-roll-kung-pao-chicken",
+      "restaurantId": "wok-and-roll",
+      "name": "Kung Pao Chicken",
+      "description": "Hähnchen mit Erdnüssen und Chili.",
+      "price": 14.2,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "nuts",
+        "soy",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-gebratene-nudeln-mit-gemuse",
+      "restaurantId": "wok-and-roll",
+      "name": "Gebratene Nudeln mit Gemüse",
+      "description": "Wok-Nudeln mit Ei und knackigem Gemüse.",
+      "price": 10.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "soy",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-mango-sticky-rice",
+      "restaurantId": "wok-and-roll",
+      "name": "Mango Sticky Rice",
+      "description": "Klebreis mit Mango und Kokosmilch.",
+      "price": 6.5,
+      "course": "dessert",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-matcha-eis",
+      "restaurantId": "wok-and-roll",
+      "name": "Matcha-Eis",
+      "description": "Japanisches Matcha-Eis.",
+      "price": 5.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "wok-and-roll-frittierte-banane",
+      "restaurantId": "wok-and-roll",
+      "name": "Frittierte Banane",
+      "description": "Banane im Backteig mit Honig.",
+      "price": 5.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-guacamole-mit-nachos",
+      "restaurantId": "el-camino",
+      "name": "Guacamole mit Nachos",
+      "description": "Frisch zubereitete Guacamole mit Maischips.",
+      "price": 7.9,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-nachos-con-queso",
+      "restaurantId": "el-camino",
+      "name": "Nachos con Queso",
+      "description": "Maischips mit Käsesauce und Jalapeños.",
+      "price": 8.5,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-elote",
+      "restaurantId": "el-camino",
+      "name": "Elote",
+      "description": "Gegrillter Maiskolben mit Crema und Queso Fresco.",
+      "price": 5.9,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-pozole-rojo",
+      "restaurantId": "el-camino",
+      "name": "Pozole Rojo",
+      "description": "Maissuppe mit Schweinefleisch und roten Chilis.",
+      "price": 9.5,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-sopa-de-tortilla",
+      "restaurantId": "el-camino",
+      "name": "Sopa de Tortilla",
+      "description": "Tomatensuppe mit Tortillastreifen und Käse.",
+      "price": 7.5,
+      "course": "soup",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-tacos-al-pastor",
+      "restaurantId": "el-camino",
+      "name": "Tacos al Pastor",
+      "description": "Drei Tacos mit marinierter Schweineschulter und Ananas.",
+      "price": 12.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-burrito-bowl-veggie",
+      "restaurantId": "el-camino",
+      "name": "Burrito Bowl Veggie",
+      "description": "Reis, Bohnen, Mais, Salsa und Guacamole.",
+      "price": 11.9,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-enchiladas-rojas",
+      "restaurantId": "el-camino",
+      "name": "Enchiladas Rojas",
+      "description": "Gefüllte Maistortillas in roter Chilisauce.",
+      "price": 13.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-fajitas-pollo",
+      "restaurantId": "el-camino",
+      "name": "Fajitas Pollo",
+      "description": "Hähnchen mit Paprika und Zwiebeln auf heißer Platte.",
+      "price": 15.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-quesadilla-queso",
+      "restaurantId": "el-camino",
+      "name": "Quesadilla Queso",
+      "description": "Weizentortilla mit geschmolzenem Käse.",
+      "price": 10.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-chiles-rellenos",
+      "restaurantId": "el-camino",
+      "name": "Chiles Rellenos",
+      "description": "Gefüllte Poblano-Chilis im Eierteig.",
+      "price": 13.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "egg",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-tamales",
+      "restaurantId": "el-camino",
+      "name": "Tamales",
+      "description": "Maisteigtaschen mit Hähnchenfüllung.",
+      "price": 11.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-churros-con-chocolate",
+      "restaurantId": "el-camino",
+      "name": "Churros con Chocolate",
+      "description": "Frittiertes Spritzgebäck mit Schokoladensauce.",
+      "price": 6.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-tres-leches-cake",
+      "restaurantId": "el-camino",
+      "name": "Tres Leches Cake",
+      "description": "Biskuit in drei Milchsorten getränkt.",
+      "price": 6.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "el-camino-flan",
+      "restaurantId": "el-camino",
+      "name": "Flan",
+      "description": "Karamellpudding nach mexikanischer Art.",
+      "price": 5.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-hummus-mit-pita",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Hummus mit Pita",
+      "description": "Kichererbsenpüree mit Tahin, Olivenöl und warmem Fladenbrot.",
+      "price": 6.9,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [
+        "gluten",
+        "sesame"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-tzatziki-mit-brot",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Tzatziki mit Brot",
+      "description": "Joghurt-Gurken-Dip mit Knoblauch.",
+      "price": 5.9,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-falafel-5-stuck",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Falafel (5 Stück)",
+      "description": "Knusprige Kichererbsenbällchen mit Tahin-Sauce.",
+      "price": 7.5,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [
+        "sesame",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-dolmades",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Dolmades",
+      "description": "Gefüllte Weinblätter mit Reis und Kräutern.",
+      "price": 7.2,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-saganaki",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Saganaki",
+      "description": "Gebratener Käse mit Zitrone.",
+      "price": 8.9,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-gazpacho",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Gazpacho",
+      "description": "Kalte spanische Tomatensuppe.",
+      "price": 6.5,
+      "course": "soup",
+      "diet": "vegan",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-linsensuppe",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Linsensuppe",
+      "description": "Orientalische rote Linsensuppe mit Zitrone.",
+      "price": 6.9,
+      "course": "soup",
+      "diet": "vegan",
+      "allergens": [
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-moussaka",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Moussaka",
+      "description": "Auberginen-Hackfleisch-Auflauf mit Béchamel.",
+      "price": 14.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "milk",
+        "gluten",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-souvlaki-teller",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Souvlaki-Teller",
+      "description": "Schweinespieße mit Pita, Tzatziki und Pommes.",
+      "price": 15.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-spanakopita",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Spanakopita",
+      "description": "Blätterteig mit Spinat und Feta.",
+      "price": 11.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-paella-mixta",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Paella Mixta",
+      "description": "Safranreis mit Meeresfrüchten und Hähnchen.",
+      "price": 17.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "shellfish",
+        "fish"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-shakshuka",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Shakshuka",
+      "description": "Eier in würziger Tomaten-Paprika-Sauce.",
+      "price": 11.5,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-gemuse-tajine-mit-couscous",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Gemüse-Tajine mit Couscous",
+      "description": "Geschmortes Gemüse mit Couscous und Ras el-Hanout.",
+      "price": 12.9,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-gyros-pita",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Gyros-Pita",
+      "description": "Gyros mit Tzatziki, Tomaten und Zwiebeln in der Pita.",
+      "price": 11.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-gegrillter-fisch",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Gegrillter Fisch",
+      "description": "Dorade vom Grill mit Zitronen-Olivenöl.",
+      "price": 18.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "fish"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-gemista",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Gemista",
+      "description": "Gefüllte Paprika und Tomaten mit Kräuterreis.",
+      "price": 11.5,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-baklava",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Baklava",
+      "description": "Blätterteig mit Nüssen und Honigsirup.",
+      "price": 5.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-loukoumades",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Loukoumades",
+      "description": "Griechische Hefekrapfen mit Honig.",
+      "price": 5.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-kunafa",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Kunafa",
+      "description": "Warmes Käsegebäck mit Pistazien und Sirup.",
+      "price": 6.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "olive-garden-kitchen-joghurt-mit-honig",
+      "restaurantId": "olive-garden-kitchen",
+      "name": "Joghurt mit Honig",
+      "description": "Griechischer Joghurt mit Honig und Walnüssen.",
+      "price": 5.2,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-samosa-2-stuck",
+      "restaurantId": "spice-house",
+      "name": "Samosa (2 Stück)",
+      "description": "Teigtaschen mit Kartoffeln und Erbsen.",
+      "price": 5.9,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-pakora",
+      "restaurantId": "spice-house",
+      "name": "Pakora",
+      "description": "Gemüse im Kichererbsenteig frittiert.",
+      "price": 5.5,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-chicken-tikka",
+      "restaurantId": "spice-house",
+      "name": "Chicken Tikka",
+      "description": "Joghurt-marinierte Hähnchenstücke aus dem Tandoor.",
+      "price": 8.9,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-papadum-mit-chutneys",
+      "restaurantId": "spice-house",
+      "name": "Papadum mit Chutneys",
+      "description": "Knuspriges Linsenfladenbrot mit drei Chutneys.",
+      "price": 4.5,
+      "course": "starter",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-mulligatawny",
+      "restaurantId": "spice-house",
+      "name": "Mulligatawny",
+      "description": "Würzige Currysuppe mit Hähnchen und Reis.",
+      "price": 6.9,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-tomato-shorba",
+      "restaurantId": "spice-house",
+      "name": "Tomato Shorba",
+      "description": "Gewürzte Tomatensuppe mit Sahne.",
+      "price": 5.9,
+      "course": "soup",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-butter-chicken",
+      "restaurantId": "spice-house",
+      "name": "Butter Chicken",
+      "description": "Hähnchen in cremiger Tomaten-Butter-Sauce.",
+      "price": 14.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": [
+        {
+          "name": "Schärfegrad",
+          "required": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "mild",
+              "name": "Mild",
+              "price": 0,
+              "isDefault": true
+            },
+            {
+              "id": "mittel",
+              "name": "Mittel",
+              "price": 0,
+              "isDefault": false
+            },
+            {
+              "id": "scharf",
+              "name": "Scharf",
+              "price": 0,
+              "isDefault": false
+            }
+          ],
+          "id": "1"
+        },
+        {
+          "name": "Extras",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 1,
+          "options": [
+            {
+              "id": "naan",
+              "name": "Extra Naan",
+              "price": 2.5,
+              "isDefault": false
+            }
+          ],
+          "id": "2"
+        }
+      ]
+    },
+    {
+      "id": "spice-house-chicken-tikka-masala",
+      "restaurantId": "spice-house",
+      "name": "Chicken Tikka Masala",
+      "description": "Gegrilltes Hähnchen in würziger Masala-Sauce.",
+      "price": 14.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-palak-paneer",
+      "restaurantId": "spice-house",
+      "name": "Palak Paneer",
+      "description": "Frischkäse in Spinatsauce.",
+      "price": 13.5,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-chana-masala",
+      "restaurantId": "spice-house",
+      "name": "Chana Masala",
+      "description": "Kichererbsen in würziger Tomatensauce.",
+      "price": 11.9,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-dal-tadka",
+      "restaurantId": "spice-house",
+      "name": "Dal Tadka",
+      "description": "Gelbe Linsen mit gerösteten Gewürzen.",
+      "price": 10.9,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-lamm-rogan-josh",
+      "restaurantId": "spice-house",
+      "name": "Lamm Rogan Josh",
+      "description": "Geschmortes Lamm mit Kaschmiri-Chili.",
+      "price": 16.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-gemuse-biryani",
+      "restaurantId": "spice-house",
+      "name": "Gemüse-Biryani",
+      "description": "Basmatireis mit Gemüse und Gewürzen.",
+      "price": 12.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-lamm-vindaloo",
+      "restaurantId": "spice-house",
+      "name": "Lamm Vindaloo",
+      "description": "Scharfes Lammcurry mit Kartoffeln.",
+      "price": 16.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-paneer-butter-masala",
+      "restaurantId": "spice-house",
+      "name": "Paneer Butter Masala",
+      "description": "Paneer in cremiger Tomatensauce.",
+      "price": 13.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-gulab-jamun",
+      "restaurantId": "spice-house",
+      "name": "Gulab Jamun",
+      "description": "Milchbällchen in Rosen-Sirup.",
+      "price": 5.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "gluten",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-kulfi",
+      "restaurantId": "spice-house",
+      "name": "Kulfi",
+      "description": "Indisches Eis mit Pistazien und Kardamom.",
+      "price": 5.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "spice-house-mango-lassi",
+      "restaurantId": "spice-house",
+      "name": "Mango Lassi",
+      "description": "Joghurtgetränk mit Mango.",
+      "price": 4.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-brezel-mit-obatzda",
+      "restaurantId": "zur-linde",
+      "name": "Brezel mit Obatzda",
+      "description": "Laugenbrezel mit würzigem Käseaufstrich.",
+      "price": 6.9,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-kartoffelsalat",
+      "restaurantId": "zur-linde",
+      "name": "Kartoffelsalat",
+      "description": "Schwäbischer Kartoffelsalat mit Brühe und Gurke.",
+      "price": 5.5,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "egg",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-flammkuchen",
+      "restaurantId": "zur-linde",
+      "name": "Flammkuchen",
+      "description": "Dünner Teig mit Schmand, Speck und Zwiebeln.",
+      "price": 8.9,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-feldsalat-mit-speck",
+      "restaurantId": "zur-linde",
+      "name": "Feldsalat mit Speck",
+      "description": "Feldsalat mit Speckwürfeln und Kürbiskernen.",
+      "price": 8.5,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-kartoffelsuppe",
+      "restaurantId": "zur-linde",
+      "name": "Kartoffelsuppe",
+      "description": "Cremige Kartoffelsuppe mit Würstchen.",
+      "price": 6.5,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "celery",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-maultaschen-in-bruhe",
+      "restaurantId": "zur-linde",
+      "name": "Maultaschen in Brühe",
+      "description": "Schwäbische Maultaschen in klarer Brühe.",
+      "price": 7.9,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "egg",
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-schweineschnitzel",
+      "restaurantId": "zur-linde",
+      "name": "Schweineschnitzel",
+      "description": "Paniertes Schnitzel mit Bratkartoffeln.",
+      "price": 15.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-currywurst-mit-pommes",
+      "restaurantId": "zur-linde",
+      "name": "Currywurst mit Pommes",
+      "description": "Bratwurst mit Currysauce und Pommes.",
+      "price": 10.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "celery"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-rouladen",
+      "restaurantId": "zur-linde",
+      "name": "Rouladen",
+      "description": "Rinderrouladen mit Rotkohl und Klößen.",
+      "price": 17.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "celery",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-konigsberger-klopse",
+      "restaurantId": "zur-linde",
+      "name": "Königsberger Klopse",
+      "description": "Fleischklöße in Kapernsauce mit Kartoffeln.",
+      "price": 14.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-kasespatzle",
+      "restaurantId": "zur-linde",
+      "name": "Käsespätzle",
+      "description": "Spätzle mit Bergkäse und Röstzwiebeln.",
+      "price": 12.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-sauerbraten",
+      "restaurantId": "zur-linde",
+      "name": "Sauerbraten",
+      "description": "Marinierter Rinderbraten mit Rotkohl.",
+      "price": 17.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "celery",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-bratkartoffeln-mit-spiegelei",
+      "restaurantId": "zur-linde",
+      "name": "Bratkartoffeln mit Spiegelei",
+      "description": "Knusprige Bratkartoffeln mit zwei Spiegeleiern.",
+      "price": 9.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-rotkohl-gemusepfanne",
+      "restaurantId": "zur-linde",
+      "name": "Rotkohl-Gemüsepfanne",
+      "description": "Gebratener Rotkohl mit Äpfeln und Kartoffeln.",
+      "price": 11.5,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-apfelstrudel",
+      "restaurantId": "zur-linde",
+      "name": "Apfelstrudel",
+      "description": "Warmer Apfelstrudel mit Vanillesauce.",
+      "price": 6.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-schwarzwalder-kirschtorte",
+      "restaurantId": "zur-linde",
+      "name": "Schwarzwälder Kirschtorte",
+      "description": "Schokoladenbiskuit mit Kirschen und Sahne.",
+      "price": 6.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-kaiserschmarrn",
+      "restaurantId": "zur-linde",
+      "name": "Kaiserschmarrn",
+      "description": "Zerrissener Pfannkuchen mit Apfelmus.",
+      "price": 8.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "zur-linde-rote-grutze",
+      "restaurantId": "zur-linde",
+      "name": "Rote Grütze",
+      "description": "Beerenkompott mit Vanillesauce.",
+      "price": 5.5,
+      "course": "dessert",
+      "diet": "vegan",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-buffalo-wings",
+      "restaurantId": "burger-barn",
+      "name": "Buffalo Wings",
+      "description": "Scharfe Hähnchenflügel mit Blauschimmel-Dip.",
+      "price": 8.9,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "celery",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-loaded-fries",
+      "restaurantId": "burger-barn",
+      "name": "Loaded Fries",
+      "description": "Pommes mit Käsesauce und Bacon.",
+      "price": 7.5,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-caesar-salad",
+      "restaurantId": "burger-barn",
+      "name": "Caesar Salad",
+      "description": "Romanasalat mit Parmesan, Croutons und Caesar-Dressing.",
+      "price": 8.5,
+      "course": "starter",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "egg",
+        "fish",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-onion-rings",
+      "restaurantId": "burger-barn",
+      "name": "Onion Rings",
+      "description": "Frittierte Zwiebelringe mit BBQ-Dip.",
+      "price": 5.9,
+      "course": "starter",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-clam-chowder",
+      "restaurantId": "burger-barn",
+      "name": "Clam Chowder",
+      "description": "Cremige Muschelsuppe nach Neuengland-Art.",
+      "price": 7.9,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [
+        "shellfish",
+        "milk",
+        "gluten"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-chili-con-carne",
+      "restaurantId": "burger-barn",
+      "name": "Chili con Carne",
+      "description": "Rinderhack mit Bohnen und Chili.",
+      "price": 8.5,
+      "course": "soup",
+      "diet": "omnivore",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-classic-cheeseburger",
+      "restaurantId": "burger-barn",
+      "name": "Classic Cheeseburger",
+      "description": "Rindfleisch-Patty, Cheddar, Salat und Burger-Sauce.",
+      "price": 12.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg",
+        "sesame"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "popular": true,
+      "optionGroups": [
+        {
+          "name": "Extras",
+          "required": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "id": "patty",
+              "name": "Extra Patty",
+              "price": 3,
+              "isDefault": false
+            },
+            {
+              "id": "bacon",
+              "name": "Bacon",
+              "price": 1.5,
+              "isDefault": false
+            }
+          ],
+          "id": "1"
+        }
+      ]
+    },
+    {
+      "id": "burger-barn-bbq-ribs",
+      "restaurantId": "burger-barn",
+      "name": "BBQ Ribs",
+      "description": "Langsam gegarte Schweinerippchen mit BBQ-Sauce.",
+      "price": 18.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-pulled-pork-sandwich",
+      "restaurantId": "burger-barn",
+      "name": "Pulled Pork Sandwich",
+      "description": "Zartes Pulled Pork im Brioche mit Coleslaw.",
+      "price": 13.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-veggie-burger",
+      "restaurantId": "burger-barn",
+      "name": "Veggie Burger",
+      "description": "Gemüse-Patty mit Avocado und Tomate.",
+      "price": 12.5,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "egg",
+        "sesame",
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-vegan-bowl",
+      "restaurantId": "burger-barn",
+      "name": "Vegan Bowl",
+      "description": "Reis, Bohnen, Avocado und geröstete Süßkartoffeln.",
+      "price": 11.9,
+      "course": "main",
+      "diet": "vegan",
+      "allergens": [
+        "soy"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-fried-chicken",
+      "restaurantId": "burger-barn",
+      "name": "Fried Chicken",
+      "description": "Knusprig frittiertes Hähnchen mit Coleslaw.",
+      "price": 14.5,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-mac-and-cheese",
+      "restaurantId": "burger-barn",
+      "name": "Mac and Cheese",
+      "description": "Überbackene Makkaroni mit Cheddarsauce.",
+      "price": 10.9,
+      "course": "main",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-poke-bowl",
+      "restaurantId": "burger-barn",
+      "name": "Poke Bowl",
+      "description": "Lachs, Reis, Edamame und Avocado.",
+      "price": 14.9,
+      "course": "main",
+      "diet": "omnivore",
+      "allergens": [
+        "fish",
+        "soy",
+        "sesame"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-apple-pie",
+      "restaurantId": "burger-barn",
+      "name": "Apple Pie",
+      "description": "Warmer Apfelkuchen mit Vanilleeis.",
+      "price": 5.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-new-york-cheesecake",
+      "restaurantId": "burger-barn",
+      "name": "New York Cheesecake",
+      "description": "Cremiger Käsekuchen mit Beerensauce.",
+      "price": 6.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-brownie",
+      "restaurantId": "burger-barn",
+      "name": "Brownie",
+      "description": "Warmer Schokoladenbrownie mit Walnüssen.",
+      "price": 5.9,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg",
+        "nuts"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "burger-barn-milkshake",
+      "restaurantId": "burger-barn",
+      "name": "Milkshake",
+      "description": "Vanille-, Schoko- oder Erdbeer-Milchshake.",
+      "price": 5.5,
+      "course": "dessert",
+      "diet": "vegetarian",
+      "allergens": [
+        "milk"
+      ],
+      "allergenInfoComplete": true,
+      "available": true,
+      "optionGroups": []
+    }
+  ]
+}

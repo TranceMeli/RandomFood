@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+/*
+ * Designsystem: Farbtokens als Tailwind-v4-Theme-Variablen.
+ * Nutzung z. B. als bg-cta, text-text-secondary, border-border-strong.
+ *
+ * Kontraste (WCAG 2.2, siehe src/styles/contrast.spec.ts, das diese Datei prüft):
+ *  - Fließtext mindestens 4,5 : 1, große Texte und UI-Elemente mindestens 3 : 1.
+ *  - Die Markenfarbe (primary) bleibt für Logo, Flächen und große Symbole; Text und
+ *    Buttons mit weißer Schrift nutzen die dunklere CTA-Variante.
+ */
+@theme {
+  /* Marke */
+  --color-primary: #ef5b35;
+  --color-primary-hover: #d94824;
+  --color-primary-light: #fff0e8;
+  --color-accent: #ffc857;
+  --color-secondary: #49312b;
+  --color-dark: #2b2421;
+
+  /* Aktionen: Buttons mit weißer Schrift und Textlinks (5,4 : 1 bzw. 6,8 : 1 auf Weiß) */
+  --color-cta: #c23a16;
+  --color-cta-hover: #a8300f;
+
+  /* Hintergründe und Oberflächen */
+  --color-background: #fff9f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #fff1e9;
+  --color-border: #eadfd8; /* dezente Trennung (Karten), nicht für Bedienelemente */
+  --color-border-strong: #8a7d76; /* Eingabefelder, Schalter, Checkboxen: 3,8 : 1 */
+  --color-divider: #f1e8e2;
+
+  /* Typografie */
+  --color-text-primary: #2b2421;
+  --color-text-secondary: #6b605a;
+  --color-text-muted: #766b65;
+
+  /* Status (als Text auf Weiß und auf der 10-%-Tönung mindestens 4,5 : 1) */
+  --color-success: #1b6f4a;
+  --color-warning: #8f5f12;
+  --color-danger: #b03030;
+  --color-info: #2b6a97;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Schriftgrößen: kleinste Stufe 13 px, Nebentext 15 px, Fließtext 16 px */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4rem;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(43 36 33 / 0.05), 0 4px 12px rgb(43 36 33 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-feature-settings: 'cv11', 'ss03'; /* eindeutigere Ziffern und Buchstaben (I, l, 1) */
+  }
+
+  /* Sichtbarer Fokus für Tastaturbedienung: dunkler Ring mit hellem Abstand */
+  :focus-visible {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Bewegung reduzieren, wenn das Betriebssystem es verlangt */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(90deg) translateY(-10px);
+  }
+  50% {
+    transform: rotate(180deg) translateY(0);
+  }
+  75% {
+    transform: rotate(270deg) translateY(-6px);
+  }
+  100% {
+    transform: rotate(360deg) translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
