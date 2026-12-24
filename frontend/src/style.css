@@ -11,34 +11,36 @@
  */
 @theme {
   /* Marke */
-  --color-primary: #ef5b35;
-  --color-primary-hover: #d94824;
-  --color-primary-light: #fff0e8;
+  --color-primary: #e53935;
+  --color-primary-hover: #c62828;
+  --color-primary-light: #fce4e2;
   --color-accent: #ffc857;
-  --color-secondary: #49312b;
-  --color-dark: #2b2421;
+  --color-secondary: #4a2b28;
+  --color-dark: #2b1b19;
 
-  /* Aktionen: Buttons mit weißer Schrift und Textlinks (5,4 : 1 bzw. 6,8 : 1 auf Weiß) */
-  --color-cta: #c23a16;
-  --color-cta-hover: #a8300f;
+  /* Aktionen: Buttons mit weißer Schrift und Textlinks (6,5 : 1 bzw. 8,9 : 1 auf Weiß) */
+  --color-cta: #b3261e;
+  --color-cta-hover: #8f1d17;
 
   /* Hintergründe und Oberflächen */
-  --color-background: #fff9f5;
+  --color-background: #fffaf6;
   --color-surface: #ffffff;
-  --color-surface-2: #fff1e9;
-  --color-border: #eadfd8; /* dezente Trennung (Karten), nicht für Bedienelemente */
-  --color-border-strong: #8a7d76; /* Eingabefelder, Schalter, Checkboxen: 3,8 : 1 */
-  --color-divider: #f1e8e2;
+  --color-surface-2: #fdeee9;
+  --color-border: #ecdcd8; /* dezente Trennung (Karten), nicht für Bedienelemente */
+  --color-border-strong: #8a7774; /* Eingabefelder, Schalter, Checkboxen: mindestens 3,7 : 1 */
+  --color-divider: #f3e6e2;
 
   /* Typografie */
-  --color-text-primary: #2b2421;
-  --color-text-secondary: #6b605a;
-  --color-text-muted: #766b65;
+  --color-text-primary: #2b1b19;
+  --color-text-secondary: #6e5d5a;
+  --color-text-muted: #74635f;
 
   /* Status (als Text auf Weiß und auf der 10-%-Tönung mindestens 4,5 : 1) */
   --color-success: #1b6f4a;
   --color-warning: #8f5f12;
-  --color-danger: #b03030;
+  /* Fehler und zerstörerische Aktionen sind Himbeere statt Rot, damit sie sich von der Tomaten-CTA abheben */
+  --color-danger: #9b1c4b;
+  --color-danger-hover: #7a1640;
   --color-info: #2b6a97;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -50,7 +52,7 @@
   --text-sm--line-height: 1.4rem;
 
   --radius-card: 1rem;
-  --shadow-card: 0 1px 2px rgb(43 36 33 / 0.05), 0 4px 12px rgb(43 36 33 / 0.06);
+  --shadow-card: 0 1px 2px rgb(43 27 25 / 0.05), 0 4px 12px rgb(43 27 25 / 0.06);
 }
 
 @layer base {

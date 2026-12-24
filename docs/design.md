@@ -4,12 +4,13 @@
 
 The tokens live in `frontend/src/style.css` as a Tailwind v4 theme (`bg-cta`, `text-text-secondary`, `border-border-strong`, …). The yardstick is WCAG 2.2 AA: 4.5:1 for text, 3:1 for large text and controls.
 
-The original palette fell below that for some pairs. As a result:
+The palette is called "Tomato": warm white surfaces, tomato red for the brand and actions. Some pairs of the original design fell below the targets, so the values are chosen as follows:
 
-- The brand color `#EF5B35` stays for the logo, surfaces and large icons (3.4:1 on white, enough for graphics).
-- Buttons with white text and text links use `cta` `#C23A16` (5.4:1), `#A8300F` on hover.
-- Secondary text, warning, success, error and info colors are slightly darker than in the original design.
-- Inputs, switches and dropdowns have the stronger border `border-strong` `#8A7D76` (3.8:1). The subtle card separation stays.
+- The brand color `#E53935` is used for the logo, surfaces and large icons (4.1:1 on the page background, 4.2:1 with white icons on it).
+- Buttons with white text and text links use `cta` `#B3261E` (6.5:1), `#8F1D17` on hover (8.9:1).
+- Body text is `#2B1B19` (15.9:1), secondary text `#6E5D5A` (6.0:1), muted text `#74635F` (5.5:1). All stay above 4.5:1 on every surface, including the tinted ones.
+- Errors and destructive actions use raspberry (`#9B1C4B`, 7.9:1 with white) instead of red, so they stay distinguishable from the tomato action color. They always come with an icon and text as well.
+- Inputs, switches and dropdowns have the stronger border `border-strong` `#8A7774` (4.1:1 on the page background, 3.7:1 on tinted surfaces). The subtle card separation stays.
 
 `frontend/src/styles/contrast.spec.ts` reads the tokens from the CSS file and fails as soon as a pair drops below the minimum.
 

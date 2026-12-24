@@ -46,7 +46,7 @@ describe('Kontraste der Farbpalette (WCAG 2.2 AA)', () => {
   )
 
   it('Weiße Schrift auf Buttons (cta, cta-hover, danger) erreicht 4,5 : 1', () => {
-    for (const name of ['cta', 'cta-hover', 'danger', 'success', 'secondary', 'dark']) {
+    for (const name of ['cta', 'cta-hover', 'danger', 'danger-hover', 'success', 'secondary', 'dark']) {
       expect(contrast('#ffffff', token(name)), `weiß auf ${name}`).toBeGreaterThanOrEqual(4.5)
     }
   })

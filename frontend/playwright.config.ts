@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const frontendPort = 5188
-const backendPort = 8766
+// Ungewöhnliche Ports, damit die Tests neben anderen Dev-Servern laufen; per Umgebungsvariable änderbar.
+const frontendPort = Number(process.env.E2E_FRONTEND_PORT ?? 5288)
+const backendPort = Number(process.env.E2E_BACKEND_PORT ?? 8866)
 const baseURL = `http://localhost:${frontendPort}`
 
 export default defineConfig({

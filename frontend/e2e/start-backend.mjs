@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path'
 const backend = resolve(import.meta.dirname, '../../backend')
 const venvPython = join(backend, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
 const python = existsSync(venvPython) ? venvPython : 'python'
-const port = process.env.E2E_BACKEND_PORT ?? '8766'
+const port = process.env.E2E_BACKEND_PORT ?? '8866'
 const dataDir = join(tmpdir(), 'randomfood-e2e')
 
 rmSync(dataDir, { recursive: true, force: true })
@@ -17,7 +17,7 @@ const env = {
   ...process.env,
   DATA_DIR: dataDir,
   DJANGO_DEBUG: 'true',
-  CORS_ALLOWED_ORIGINS: process.env.E2E_FRONTEND_ORIGIN ?? 'http://localhost:5188',
+  CORS_ALLOWED_ORIGINS: process.env.E2E_FRONTEND_ORIGIN ?? 'http://localhost:5288',
   DEMO_PASSWORD: 'demo-pass-1234',
 }
 

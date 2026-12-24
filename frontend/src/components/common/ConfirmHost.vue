@@ -16,7 +16,7 @@ const { pending, answer } = useConfirm()
           type="button"
           :data-autofocus="pending.danger ? undefined : ''"
           class="inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors"
-          :class="pending.danger ? 'bg-danger hover:bg-[#8f2626]' : 'bg-cta hover:bg-cta-hover'"
+          :class="pending.danger ? 'bg-danger hover:bg-danger-hover' : 'bg-cta hover:bg-cta-hover'"
           @click="answer(true)"
         >
           {{ pending.confirmLabel }}
