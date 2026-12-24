@@ -6,7 +6,7 @@ test.describe('Sprachumschaltung', () => {
     await expect(page.getByRole('link', { name: 'Warenkorb' }).first()).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'de')
 
-    await page.getByRole('button', { name: 'English' }).click()
+    await page.getByRole('button', { name: 'English' }).first().click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.getByRole('link', { name: 'Cart' }).first()).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
@@ -14,7 +14,7 @@ test.describe('Sprachumschaltung', () => {
     await page.reload()
     await expect(page.getByRole('link', { name: 'Cart' }).first()).toBeVisible()
 
-    await page.getByRole('button', { name: 'Deutsch' }).click()
+    await page.getByRole('button', { name: 'Deutsch' }).first().click()
     await expect(page.getByRole('link', { name: 'Warenkorb' }).first()).toBeVisible()
   })
 

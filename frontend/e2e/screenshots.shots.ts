@@ -40,8 +40,8 @@ test('Menügenerator', async ({ page }) => {
 })
 
 test('Restaurant mit Warenkorb', async ({ page }) => {
-  await addDishes(page, 2)
-  await page.waitForTimeout(3500) // Hinweise „zum Warenkorb hinzugefügt“ ausblenden lassen
+  await addDishes(page, 1)
+  await page.waitForTimeout(5000) // Hinweise „zum Warenkorb hinzugefügt“ ausblenden lassen
   await page.evaluate(() => window.scrollTo(0, 0))
   await shot(page, 'restaurant')
 })

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { intlLocale, t } from '@/i18n'
-import { CircleCheck, CircleX, Copy, Phone, RotateCw } from '@lucide/vue'
+import { Check, CircleCheck, CircleX, Copy, Phone, RotateCw } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import AlertMessage from '@/components/common/AlertMessage.vue'
@@ -36,6 +36,9 @@ const notFound = ref(false)
 const loadError = ref('')
 const busy = ref(false)
 let timer: ReturnType<typeof setInterval> | undefined
+// Aktuelle Zeit für die Restzeit; minütlich genug, die Anzeige soll nicht flackern.
+const now = ref(Date.now())
+let clock: ReturnType<typeof setInterval> | undefined
 
 const reference = computed(() => String(route.params.reference))
 // Gäste öffnen die Bestellung über einen Link mit Schlüssel (?token=…); sonst der im Browser gemerkte.
@@ -44,6 +47,19 @@ const isFinal = computed(() => order.value?.status === 'delivered' || order.valu
 const reached = computed(() => new Set(order.value?.history.map((h) => h.status)))
 const canCancel = computed(() => order.value?.allowedNext.includes('cancelled') ?? false)
 const shareUrl = computed(() => (token.value ? `${window.location.origin}/orders/${reference.value}?token=${token.value}` : ''))
+
+const clockTime = (iso: string) => new Date(iso).toLocaleTimeString(intlLocale.value, { hour: '2-digit', minute: '2-digit' })
+/** Zeitpunkt, an dem die Bestellung den Schritt erreicht hat (aus dem Verlauf), sonst leer. */
+const timeOf = (status: OrderStatus) => {
+  const entry = order.value?.history.find((h) => h.status === status)
+  return entry ? clockTime(entry.createdAt) : ''
+}
+/** Restzeit bis zur voraussichtlichen Ankunft; nur bei Sofortbestellungen, nie negativ. */
+const minutesLeft = computed(() => {
+  const o = order.value
+  if (!o || isFinal.value || o.scheduledFor) return null
+  return Math.max(1, Math.ceil((new Date(o.estimatedArrival).getTime() - now.value) / 60_000))
+})
 
 const fmt = (iso: string) => new Date(iso).toLocaleString(intlLocale.value, { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 const arrival = computed(() => {
@@ -115,8 +131,12 @@ onMounted(async () => {
   timer = setInterval(() => {
     if (!isFinal.value) refresh()
   }, POLL_MS)
+  clock = setInterval(() => (now.value = Date.now()), 30_000)
 })
-onBeforeUnmount(() => clearInterval(timer))
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  clearInterval(clock)
+})
 watch(reference, refresh)
 </script>
 
@@ -148,17 +168,39 @@ watch(reference, refresh)
         <h2 id="status-heading" class="font-bold text-secondary">{{ $t('Bestellstatus') }}</h2>
         <StatusBadge :status="order.status" data-testid="order-status" />
       </div>
-      <p v-if="arrival" class="mb-3 text-lg font-semibold text-text-primary" data-testid="order-arrival">{{ arrival }}</p>
-      <ol v-if="order.status !== 'cancelled'" class="space-y-2">
+      <div v-if="arrival" class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p class="text-lg font-semibold text-text-primary" data-testid="order-arrival">{{ arrival }}</p>
+        <p v-if="minutesLeft !== null" class="text-2xl font-bold text-secondary" data-testid="order-minutes-left">
+          {{ $t('noch ca. {n} Min.', { n: minutesLeft }) }}
+        </p>
+      </div>
+      <ol v-if="order.status !== 'cancelled'" class="flex flex-col gap-3 sm:flex-row sm:gap-0">
         <li
-          v-for="s in STEPS"
+          v-for="(s, i) in STEPS"
           :key="s"
-          class="flex items-center gap-3 text-sm"
+          class="relative flex items-center gap-3 text-sm sm:flex-1 sm:flex-col sm:gap-1 sm:text-center"
           :class="s === order.status ? 'font-bold text-cta' : reached.has(s) ? 'text-text-primary' : 'text-text-secondary'"
+          :aria-current="s === order.status ? 'step' : undefined"
         >
-          <span class="size-3 rounded-full" :class="s === order.status ? 'bg-primary' : reached.has(s) ? 'bg-success' : 'bg-border'" />
-          {{ $t(ORDER_STATUS_LABELS[s]) }}
-          <span v-if="s === order.status" class="rounded-full bg-primary-light px-2 py-0.5 text-xs">{{ $t('aktuell') }}</span>
+          <span
+            v-if="i > 0"
+            class="absolute right-1/2 top-3 hidden h-0.5 w-full sm:block"
+            :class="reached.has(s) ? 'bg-success' : 'bg-border-strong/40'"
+            aria-hidden="true"
+          />
+          <span
+            class="relative z-10 grid size-6 shrink-0 place-items-center rounded-full text-white"
+            :class="s === order.status ? 'bg-cta' : reached.has(s) ? 'bg-success' : 'bg-border-strong/40'"
+            aria-hidden="true"
+          >
+            <Check v-if="reached.has(s) && s !== order.status" class="size-3.5" />
+            <span v-else-if="s === order.status" class="size-2 rounded-full bg-white" />
+          </span>
+          <span>
+            {{ $t(ORDER_STATUS_LABELS[s]) }}
+            <span v-if="s === order.status" class="sr-only">({{ $t('aktuell') }})</span>
+            <span v-if="timeOf(s)" class="block text-xs font-normal text-text-secondary">{{ timeOf(s) }}</span>
+          </span>
         </li>
       </ol>
       <p v-else class="text-sm text-text-secondary">{{ $t('Diese Bestellung wurde storniert. Eine bereits geleistete Zahlung wird erstattet.') }}</p>

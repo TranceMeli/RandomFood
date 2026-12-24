@@ -9,11 +9,21 @@ import { useToast } from './useToast'
 export function useAddToCart() {
   const cart = useCartStore()
   const generator = useMenuGeneratorStore()
-  const { show } = useToast()
+  const { show, showGrouped } = useToast()
 
   function addDish(dish: Dish, optionIds: string[] = [], quantity = 1, note = ''): boolean {
-    const added = cart.add(dishToCartLine(dish, optionIds, quantity, note))
-    if (added) show(t('{name} zum Warenkorb hinzugefügt', { name: tc(dish.name) }))
+    const line = dishToCartLine(dish, optionIds, quantity, note)
+    const before = cart.lines.find((l) => l.key === line.key)?.quantity ?? 0
+    const added = cart.add(line)
+    if (added) {
+      // Mehrere Gerichte kurz hintereinander ergeben einen Hinweis („3 Artikel hinzugefügt“) mit Rückgängig für das letzte.
+      showGrouped(
+        'cart-add',
+        (count) => (count === 1 ? t('{name} zum Warenkorb hinzugefügt', { name: tc(dish.name) }) : t('{n} Artikel zum Warenkorb hinzugefügt', { n: count })),
+        4000,
+        { label: t('Rückgängig'), run: () => (before === 0 ? cart.remove(line.key) : cart.setQuantity(line.key, before)) },
+      )
+    }
     return added
   }
 

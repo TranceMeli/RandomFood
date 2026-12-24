@@ -35,6 +35,12 @@ export const useMenuGeneratorStore = defineStore('menuGenerator', () => {
   const issues = ref<string[]>([])
   const servings = ref(1)
   const busy = ref(false)
+  /** Menü vor der letzten Änderung (Neu generieren, Tauschen, Ausschließen), für „Rückgängig“. */
+  const previous = ref<{ menu: GeneratedMenu; issues: string[] } | null>(null)
+
+  const snapshot = (): void => {
+    if (menu.value) previous.value = JSON.parse(JSON.stringify({ menu: menu.value, issues: issues.value }))
+  }
 
   const restaurant = computed(() => (menu.value ? getRestaurant(menu.value.restaurantId) : undefined))
   const total = computed(() => (menu.value ? menuTotal(menu.value) : 0))
@@ -50,6 +56,7 @@ export const useMenuGeneratorStore = defineStore('menuGenerator', () => {
       // Die Antwort kommt in Millisekunden; ohne kurze Pause wirkt das Würfeln wie ein Seitenwechsel.
       const [result] = await Promise.all([call(), pause(minMs)])
       if (mine !== sequence) return
+      snapshot()
       menu.value = result.menu
       issues.value = result.issues
       failure.value = null
@@ -62,6 +69,7 @@ export const useMenuGeneratorStore = defineStore('menuGenerator', () => {
 
   /** Neues Menü ohne Rücksicht auf bisherige Sperren (Formular absenden). */
   async function generate(): Promise<void> {
+    snapshot()
     menu.value = null
     issues.value = []
     await run(() => generatorApi.generate(settings.value, null), MIN_GENERATE_MS)
@@ -73,6 +81,16 @@ export const useMenuGeneratorStore = defineStore('menuGenerator', () => {
   async function swap(course: CourseType): Promise<void> {
     const current = menu.value
     if (current) await run(() => generatorApi.swap(settings.value, current, course))
+  }
+
+  /** Stellt das Menü vor der letzten Änderung wieder her. */
+  function undo(): void {
+    if (!previous.value) return
+    sequence++ // eine noch laufende Antwort darf das Menü nicht wieder überschreiben
+    menu.value = previous.value.menu
+    issues.value = previous.value.issues
+    failure.value = null
+    previous.value = null
   }
 
   function toggleLock(course: CourseType): void {
@@ -93,6 +111,7 @@ export const useMenuGeneratorStore = defineStore('menuGenerator', () => {
   function reset(): void {
     settings.value = { ...DEFAULT_SETTINGS, excludedAllergens: [], excludedDishIds: [] }
     menu.value = null
+    previous.value = null
     failure.value = null
     issues.value = []
     servings.value = 1
@@ -148,11 +167,13 @@ export const useMenuGeneratorStore = defineStore('menuGenerator', () => {
     issues,
     servings,
     busy,
+    previous,
     restaurant,
     total,
     generate,
     regenerate,
     swap,
+    undo,
     toggleLock,
     excludeDish,
     includeDish,

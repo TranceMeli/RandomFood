@@ -3,6 +3,7 @@ import { Dices, Search, ShoppingBag, User, UtensilsCrossed } from '@lucide/vue'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import AddressBar from '@/components/navigation/AddressBar.vue'
+import LanguageSwitch from '@/components/navigation/LanguageSwitch.vue'
 import SearchBox from '@/components/navigation/SearchBox.vue'
 import { t } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
@@ -51,6 +52,7 @@ const action =
       </div>
 
       <div class="ml-auto flex items-center gap-0.5 lg:ml-0">
+        <LanguageSwitch class="mr-1 hidden sm:inline-flex" />
         <RouterLink to="/restaurants" :class="[action, 'lg:hidden']" :title="$t('Suche')" :aria-label="$t('Suche')">
           <Search class="size-5" aria-hidden="true" />
         </RouterLink>

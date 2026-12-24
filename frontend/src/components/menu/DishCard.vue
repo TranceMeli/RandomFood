@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Heart, Plus } from '@lucide/vue'
+import AllergenChips from '@/components/common/AllergenChips.vue'
 import DietBadge from '@/components/common/DietBadge.vue'
 import PlaceholderImage from '@/components/common/PlaceholderImage.vue'
 import { getRestaurant } from '@/data/catalog'
@@ -38,6 +39,7 @@ const favorites = useFavoritesStore()
       </div>
       <p v-if="showRestaurant" class="text-xs text-text-muted">{{ getRestaurant(dish.restaurantId)?.name }}</p>
       <p class="mt-0.5 line-clamp-2 text-base text-text-secondary">{{ $tc(dish.description) }}</p>
+      <AllergenChips :dish="dish" class="mt-1.5" />
       <div class="mt-auto flex items-center justify-between pt-2">
         <div class="flex items-center gap-2">
           <span class="font-bold text-text-primary">{{ formatPrice(dish.price) }}</span>

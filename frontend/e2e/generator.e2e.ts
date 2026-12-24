@@ -10,12 +10,12 @@ test.describe('Menügenerator', () => {
 
     // Hauptgang fixieren, Vorspeise tauschen: der fixierte Gang darf sich nicht ändern.
     const mainRow = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /Hauptgang (fixieren|entsperren)/ }) })
-    const mainBefore = await mainRow.innerText()
+    const mainBefore = await mainRow.getByRole('heading').innerText()
     await page.getByRole('button', { name: 'Hauptgang fixieren' }).click()
     await expect(page.getByRole('button', { name: 'Hauptgang entsperren' })).toBeVisible()
     await page.getByRole('button', { name: 'Vorspeise austauschen' }).click()
     await expect(page.getByRole('button', { name: 'Vorspeise austauschen' })).toBeEnabled()
-    expect(await mainRow.innerText()).toBe(mainBefore)
+    expect(await mainRow.getByRole('heading').innerText()).toBe(mainBefore)
 
     await page.getByRole('button', { name: /Menü in den Warenkorb/ }).click()
     await page.goto('/cart')

@@ -30,6 +30,11 @@ Inter is loaded locally (`@fontsource-variable/inter`). Body text is 16 px, seco
 - Skip link "Skip to content", visible focus ring, focus moves into the content after every page change, and the page title follows the heading.
 - Touch targets in navigation and buttons are at least 44 px high.
 - Dialogs trap focus and return it when closed. The custom confirmation dialog (`useConfirm`) replaces `window.confirm`; for destructive actions, focus starts on "Cancel".
+- Dish actions carry text ("Lock", "Swap"); rare ones sit in an overflow menu (`OverflowMenu`) that opens with Enter, closes with Escape and focuses its first entry.
+- Allergens appear as icon plus name on every dish card; incomplete information shows "Allergens unchecked" instead of nothing.
+- Messages such as "added to the cart" are merged into one ("3 items added") with an Undo action and sit above the mobile cart bar so they never cover content.
+- The cart shows how much is missing for the minimum order value as text and as a progress bar (`role="progressbar"`), and the checkout button says so.
+- Order tracking shows the remaining time and a horizontal stepper with the time of each step (`aria-current="step"`); the restaurant dashboard lists open orders oldest first, shows the waiting time and offers an optional sound for new orders.
 - Search follows the combobox pattern with arrow keys, Enter and Escape.
 - Loading states are placeholders instead of text, and `prefers-reduced-motion` is respected.
 

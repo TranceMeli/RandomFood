@@ -2,6 +2,7 @@
 import { ShoppingBag, Trash2 } from '@lucide/vue'
 import { onMounted } from 'vue'
 import AppButton from '@/components/common/AppButton.vue'
+import MinOrderProgress from '@/components/cart/MinOrderProgress.vue'
 import QuantityStepper from '@/components/common/QuantityStepper.vue'
 import { useCartStore } from '@/stores/cart'
 import { formatPrice } from '@/utils/format'
@@ -46,10 +47,11 @@ onMounted(() => cart.refreshQuote())
         <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Lieferkosten') }}</dt><dd>{{ cart.pricing.deliveryFee === 0 ? $t('Gratis') : formatPrice(cart.pricing.deliveryFee) }}</dd></div>
         <div class="flex justify-between text-base font-bold text-secondary"><dt>{{ $t('Gesamt') }}</dt><dd>{{ formatPrice(cart.pricing.total) }}</dd></div>
       </dl>
-      <p v-if="cart.pricing.missingForMinOrder > 0" class="mt-2 text-sm text-warning">
-        {{ $t('Mindestbestellwert: Dir fehlen noch {missingForMinOrder}.', { missingForMinOrder: formatPrice(cart.pricing.missingForMinOrder) }) }}
-      </p>
-      <AppButton to="/checkout" size="lg" class="mt-3 w-full">{{ $t('Zur Kasse') }}</AppButton>
+      <MinOrderProgress class="mt-3" :min-order="cart.restaurant?.minOrder ?? 0" :subtotal="cart.pricing.subtotal" :missing="cart.pricing.missingForMinOrder" />
+      <AppButton v-if="cart.pricing.missingForMinOrder > 0" size="lg" class="mt-3 w-full" disabled>
+        {{ $t('Noch {missing} bis zur Kasse', { missing: formatPrice(cart.pricing.missingForMinOrder) }) }}
+      </AppButton>
+      <AppButton v-else to="/checkout" size="lg" class="mt-3 w-full">{{ $t('Zur Kasse') }}</AppButton>
     </template>
   </aside>
 </template>

@@ -8,6 +8,7 @@ import QuantityStepper from '@/components/common/QuantityStepper.vue'
 import { useCartStore } from '@/stores/cart'
 import { formatPrice } from '@/utils/format'
 import { COURSE_LABELS } from '@/utils/labels'
+import MinOrderProgress from '@/components/cart/MinOrderProgress.vue'
 import AlertMessage from '@/components/common/AlertMessage.vue'
 
 const cart = useCartStore()
@@ -68,9 +69,7 @@ onMounted(() => cart.refreshQuote())
         <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Lieferkosten') }}</dt><dd>{{ cart.pricing.deliveryFee === 0 ? $t('Gratis') : formatPrice(cart.pricing.deliveryFee) }}</dd></div>
         <div class="flex justify-between border-t border-divider pt-2 text-base font-bold text-secondary"><dt>{{ $t('Gesamt') }}</dt><dd>{{ formatPrice(cart.pricing.total) }}</dd></div>
       </dl>
-      <AlertMessage v-if="cart.pricing.missingForMinOrder > 0" variant="warning" class="mt-3">
-        {{ $t('Mindestbestellwert {minOrder}: Dir fehlen noch {missingForMinOrder}.', { minOrder: formatPrice(cart.restaurant?.minOrder ?? 0), missingForMinOrder: formatPrice(cart.pricing.missingForMinOrder) }) }}
-      </AlertMessage>
+      <MinOrderProgress class="mt-3" :min-order="cart.restaurant?.minOrder ?? 0" :subtotal="cart.pricing.subtotal" :missing="cart.pricing.missingForMinOrder" />
       <AlertMessage v-if="cart.quoteError" variant="danger" class="mt-3">
         {{ cart.quoteError }} <button type="button" class="font-semibold underline" @click="cart.clear()">{{ $t('Warenkorb leeren') }}</button>
       </AlertMessage>
