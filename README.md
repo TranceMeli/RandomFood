@@ -208,7 +208,7 @@ python scripts/test_dashboard.py --skip e2e # without the slow browser tests
 python scripts/test_dashboard.py --open     # open the page afterwards
 ```
 
-The page is `test-report/index.html` (not committed). It shows the overall result, the test pyramid by layer (unit, integration, security, API contract, performance, end-to-end, accessibility), the quality gates (lint, types, build, migrations, dependency audit), the browser matrix, failures with their messages, the slowest tests, a searchable list of every test, and a trend over the last runs (`test-report/history.json`). In CI the workflow `test-dashboard.yml` publishes it as a downloadable artifact (manually and weekly).
+The page is `test-report/index.html` (not committed). It shows the overall result, the test pyramid by layer (unit, integration, security, API contract, performance, end-to-end, accessibility), the quality gates (lint, types, build, migrations, dependency audit), the browser matrix, failures with their messages, the slowest tests, a searchable list of every test, and a trend over the last runs (`test-report/history.json`). In CI the workflow `test-dashboard.yml` runs everything on every push to `main` (and weekly or manually), publishes the page on **GitHub Pages** at <https://trancemeli.github.io/RandomFood/> and keeps the raw reports as a downloadable artifact. The trend carries over between runs because each run starts from the `history.json` of the last published page. To enable it once, set **Settings → Pages → Source** to *GitHub Actions*.
 
 Automated accessibility checks find only part of the problems; operation with a screen reader still has to be checked by hand.
 

@@ -1,15 +1,28 @@
 name: Test dashboard
 
-# Führt alles (Prüfungen, Backend, Frontend, alle Browser) aus und legt das Dashboard als Download ab.
-# Manuell startbar und einmal pro Woche; die normalen Prüfungen pro Push stehen in ci.yml.
+# Führt alles (Prüfungen, Backend, Frontend, alle Browser) aus, veröffentlicht das Dashboard auf GitHub Pages
+# und legt es zusätzlich als Download ab. Läuft bei jedem Push auf main, manuell und einmal pro Woche;
+# die schnellen Prüfungen pro Push und Pull Request stehen in ci.yml.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '0 4 * * 1'
 
+permissions:
+  contents: read
+
+# Nur ein Lauf gleichzeitig, damit sich Veröffentlichungen nicht überholen.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   dashboard:
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.pages.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,9 +40,26 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps chromium firefox webkit
         working-directory: frontend
+      - name: Verlauf der letzten Veröffentlichung übernehmen
+        run: |
+          mkdir -p test-report
+          curl -fsSL "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/history.json" -o test-report/history.json || rm -f test-report/history.json
       - run: python scripts/test_dashboard.py
         env:
           CI: 'true'
+      - uses: actions/configure-pages@v5
+        id: pages
+        continue-on-error: true # schlägt fehl, solange Pages im Repository nicht aktiviert ist
+      - name: Seite zusammenstellen
+        if: always() && steps.pages.outcome == 'success'
+        run: |
+          mkdir -p site
+          cp test-report/index.html test-report/history.json site/
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        if: always() && steps.pages.outcome == 'success'
+        with:
+          path: site
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,5 +72,19 @@ jobs:
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           s = json.load(open("test-report/results.json"))["summary"]
-          print(f"### Test dashboard\n\n{s['passed']}/{s['total']} passed, {s['failed']} failed, {s['flaky']} flaky, {s['skipped']} skipped in {s['seconds']:.0f} s\n\nDownload the artifact `test-dashboard` and open `index.html`.")
+          print(f"### Test dashboard\n\n{s['passed']}/{s['total']} passed, {s['failed']} failed, {s['flaky']} flaky, {s['skipped']} skipped in {s['seconds']:.0f} s\n\nPublished on GitHub Pages; the artifact `test-dashboard` has all raw reports.")
           PY
+
+  deploy:
+    needs: dashboard
+    if: always() && needs.dashboard.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
