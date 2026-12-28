@@ -23,7 +23,9 @@ jobs:
       - run: python manage.py makemigrations --check --dry-run
       - run: python -m pytest -q
       # Bekannte Schwachstellen in den Python-Abhängigkeiten
-      - run: pip-audit -r requirements.txt
+      # Pillow CVE-2026-137940 betrifft nur ImageMath mit Bildern aus fremden TIFFs; RandomFood nutzt ImageMath nicht
+      # (Pillow dient nur Djangos ImageField). Es gibt noch keine korrigierte Version: entfernen, sobald eine erscheint.
+      - run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
   frontend:
     name: Frontend (Lint, Typen, Unit-Tests, Build, Abhängigkeiten)
