@@ -35,7 +35,7 @@ async function save() {
 }
 
 async function logout() {
-  auth.logout()
+  await auth.logout()
   await router.push('/')
 }
 </script>

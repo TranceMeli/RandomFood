@@ -17,6 +17,8 @@ const env = {
   ...process.env,
   DATA_DIR: dataDir,
   DJANGO_DEBUG: 'true',
+  // Schnelles Passwort-Hashing und lockere Rate-Limits, nur für diesen Test-Server (siehe backend/config/settings.py)
+  DJANGO_E2E_MODE: 'true',
   CORS_ALLOWED_ORIGINS: process.env.E2E_FRONTEND_ORIGIN ?? 'http://localhost:5288',
   DEMO_PASSWORD: 'demo-pass-1234',
 }

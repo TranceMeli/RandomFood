@@ -8,7 +8,7 @@ Installation and start are described in the [README](README.md#installation). Yo
 
 ## Before a pull request
 
-All checks must pass (the end-to-end tests need `npx playwright install chromium` once):
+All checks must pass (the end-to-end tests need `npx playwright install chromium firefox webkit` once):
 
 ```powershell
 cd backend
@@ -29,6 +29,7 @@ npm run test:e2e
 ## Rules that apply in this project
 
 - **Prices belong to the server.** The frontend sends IDs, options and quantities, never amounts. Money is always `Decimal` in the backend.
+- **No credentials in the browser storage.** Tokens live in httpOnly cookies only (see [Authentication](docs/architecture.md#authentication)); frontend code must never read or write them.
 - **The backend checks permissions.** Router guards in the frontend are only a convenience. New endpoints need tests for other users (expected: 404 or 403).
 - **New colors** must pass the contrast check (`frontend/src/styles/contrast.spec.ts`). Never convey information through color alone.
 - **Tests describe behavior:** every bug fix gets a test that fails without the fix.

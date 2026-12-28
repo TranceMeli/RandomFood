@@ -17,7 +17,7 @@ const options: { value: Locale; label: string; name: string }[] = [
       class="min-h-9 min-w-10 rounded-full px-2.5 text-sm font-semibold transition-colors"
       :class="locale === o.value ? 'bg-cta text-white' : 'text-text-secondary hover:bg-surface-2'"
       :aria-pressed="locale === o.value"
-      :aria-label="o.name"
+      :aria-label="`${o.label}, ${o.name}`"
       @click="setLocale(o.value)"
     >
       {{ o.label }}

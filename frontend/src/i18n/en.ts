@@ -609,4 +609,11 @@ export const en: Record<string, string> = {
   "{cuisine} · {diet} · {total} von {budget} pro Person · alle Gerichte verfügbar": "{cuisine} · {diet} · {total} of {budget} per person · all dishes available",
   "{n} Artikel zum Warenkorb hinzugefügt": "{n} items added to the cart",
   "{n} gewählt": "{n} selected",
+  "Liefern an: {label}. Lieferadresse ändern": "Deliver to: {label}. Change delivery address",
+  "{n} Artikel": "{n} items",
+  "{name} bearbeiten": "Edit {name}",
+  "{street} bearbeiten": "Edit {street}",
+  "{name} gespeichert": "{name} saved",
+  "{name} aktualisiert": "{name} updated",
+  "{name} entfernen": "Remove {name}",
 }

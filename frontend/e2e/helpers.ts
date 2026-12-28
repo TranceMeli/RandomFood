@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test'
+import { DEMO_PASSWORD } from './api.ts'
 
-export const DEMO_PASSWORD = 'demo-pass-1234'
+export { DEMO_PASSWORD, login } from './api.ts'
 
 /** Legt die ersten Gerichte des Restaurants in den Warenkorb, bis der Mindestbestellwert erreicht ist. */
 export async function fillCartFromRestaurant(page: Page, restaurantName = 'Bella Italia', dishCount = 3) {
@@ -25,7 +26,8 @@ export async function fillDeliveryData(page: Page) {
   await page.getByLabel(/^Ort/).fill('Berlin')
 }
 
-export async function login(page: Page, username: string) {
+/** Anmeldung über das Formular; nur dort verwenden, wo genau das getestet wird. Sonst `login` aus api.ts. */
+export async function loginViaUi(page: Page, username: string) {
   await page.goto('/login')
   await page.getByLabel(/^Benutzername oder E-Mail/).fill(username)
   await page.getByLabel(/^Passwort/).fill(DEMO_PASSWORD)

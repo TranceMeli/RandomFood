@@ -102,7 +102,7 @@ onMounted(load)
         <p class="text-sm text-text-secondary">{{ a.street }}<br />{{ a.zipCode }} {{ a.city }}</p>
         <div class="mt-3 flex gap-1">
           <button v-if="!a.isDefault" type="button" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-text-secondary hover:bg-surface-2" @click="makeDefault(a)"><Star class="size-3.5" /> {{ $t('Als Standard') }}</button>
-          <button type="button" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-text-secondary hover:bg-surface-2" :aria-label="`${a.street} bearbeiten`" @click="startEdit(a)"><Pencil class="size-3.5" /> {{ $t('Bearbeiten') }}</button>
+          <button type="button" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-text-secondary hover:bg-surface-2" :aria-label="$t('{street} bearbeiten', { street: a.street })" @click="startEdit(a)"><Pencil class="size-3.5" /> {{ $t('Bearbeiten') }}</button>
           <button type="button" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-text-secondary hover:bg-surface-2 hover:text-danger" :aria-label="$t('{street} löschen', { street: a.street })" @click="remove(a)"><Trash2 class="size-3.5" /> {{ $t('Löschen') }}</button>
         </div>
       </li>

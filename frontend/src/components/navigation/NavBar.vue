@@ -59,9 +59,9 @@ const action =
         <RouterLink to="/menu-generator" :class="[action, 'md:hidden']" :title="$t('Menügenerator')" :aria-label="$t('Menügenerator')">
           <Dices class="size-5" aria-hidden="true" />
         </RouterLink>
-        <RouterLink to="/cart" :class="action" :title="$t('Warenkorb')" :aria-label="cart.isEmpty ? $t('Warenkorb') : $t('Warenkorb, {n} Artikel', { n: cart.itemCount })">
+        <RouterLink to="/cart" :class="action" :title="$t('Warenkorb')">
           <ShoppingBag class="size-5" aria-hidden="true" />
-          <span class="hidden lg:inline">{{ $t('Warenkorb') }}</span>
+          <span class="sr-only lg:not-sr-only">{{ $t('Warenkorb') }}</span>
           <span
             v-if="!cart.isEmpty"
             data-testid="cart-count"
@@ -70,16 +70,19 @@ const action =
           >
             {{ cart.itemCount }}
           </span>
+          <span v-if="!cart.isEmpty" class="sr-only">{{ $t('{n} Artikel', { n: cart.itemCount }) }}</span>
         </RouterLink>
         <RouterLink
           :to="auth.isLoggedIn ? '/account' : '/login'"
           :class="action"
           :title="auth.isLoggedIn ? $t('Mein Konto') : $t('Anmelden')"
-          :aria-label="auth.isLoggedIn ? $t('Mein Konto ({name})', { name: auth.displayName }) : $t('Anmelden')"
         >
           <User class="size-5" aria-hidden="true" />
-          <span v-if="auth.isLoggedIn" class="hidden max-w-28 truncate sm:inline" data-testid="nav-user">{{ auth.displayName }}</span>
-          <span v-else class="hidden lg:inline">{{ $t('Anmelden') }}</span>
+          <template v-if="auth.isLoggedIn">
+            <span class="sr-only">{{ $t('Mein Konto') }}:</span>
+            <span class="sr-only max-w-28 truncate sm:not-sr-only" data-testid="nav-user">{{ auth.displayName }}</span>
+          </template>
+          <span v-else class="sr-only lg:not-sr-only">{{ $t('Anmelden') }}</span>
         </RouterLink>
       </div>
     </div>

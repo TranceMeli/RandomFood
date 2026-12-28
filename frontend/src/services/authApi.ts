@@ -8,8 +8,14 @@ export interface RegisterPayload {
   first_name?: string
 }
 
+/** Meldet an; das Backend setzt die Cookies und liefert das Profil. */
 export const login = async (identifier: string, password: string) =>
-  (await api.post<{ access: string; refresh: string }>('/auth/token/', { username: identifier, password })).data
+  (await api.post<User>('/auth/token/', { username: identifier, password })).data
+
+/** Löscht die Cookies und sperrt den Refresh-Token auf dem Server. */
+export const logout = async () => {
+  await api.post('/auth/logout/')
+}
 
 export const register = async (payload: RegisterPayload) => (await api.post<User>('/auth/register/', payload)).data
 

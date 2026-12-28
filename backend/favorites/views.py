@@ -49,7 +49,10 @@ class FavoritesSyncView(APIView):
 
     permission_classes = [permissions.IsAuthenticated]
 
-    @extend_schema(request=inline_serializer("FavoriteSync", {"dishes": serializers.ListField(child=serializers.IntegerField())}))
+    @extend_schema(
+        request=inline_serializer("FavoriteSync", {"dishes": serializers.ListField(child=serializers.IntegerField())}),
+        responses=inline_serializer("FavoriteIds", {"dishes": serializers.ListField(child=serializers.IntegerField())}),
+    )
     def post(self, request):
         raw = request.data.get("dishes", [])
         if not isinstance(raw, list) or len(raw) > MAX_FAVORITES:

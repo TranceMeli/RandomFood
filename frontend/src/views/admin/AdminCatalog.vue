@@ -52,7 +52,7 @@ async function add() {
 async function saveCuisine(c: ManagedCuisine) {
   try {
     await updateCuisine(c.id, c)
-    show(`${c.name} gespeichert`)
+    show(t('{name} gespeichert', { name: c.name }))
     await refreshPublic()
   } catch (e) {
     show(apiErrorMessage(e))
@@ -74,7 +74,7 @@ async function removeCuisine(c: ManagedCuisine) {
 async function saveCategory(c: ManagedCategory) {
   try {
     await updateCategory(c.id, c)
-    show(`${c.name} gespeichert`)
+    show(t('{name} gespeichert', { name: c.name }))
   } catch (e) {
     show(apiErrorMessage(e))
     await load()

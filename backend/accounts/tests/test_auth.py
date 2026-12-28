@@ -35,27 +35,36 @@ def test_register_rejects_duplicate_email_and_weak_password(api, customer):
     assert api.post(REGISTER, payload(password="12345678")).status_code == 400
 
 
+def login(client, identifier="anna", password="s3cret-Pass-123"):
+    return client.post("/api/v1/auth/token/", {"username": identifier, "password": password})
+
+
 def test_login_with_username_and_email(api, customer):
     for identifier in ("anna", "anna@example.com", "Anna@Example.com"):
-        response = api.post("/api/v1/auth/token/", {"username": identifier, "password": "s3cret-Pass-123"})
+        response = login(api, identifier)
         assert response.status_code == 200, identifier
-        assert {"access", "refresh"} <= response.json().keys()
+        assert response.json()["username"] == "anna"
+        assert "rf_access" in response.cookies and "rf_refresh" in response.cookies
 
 
 def test_login_with_wrong_password_fails(api, customer):
-    assert api.post("/api/v1/auth/token/", {"username": "anna", "password": "wrong"}).status_code == 401
+    response = login(api, password="wrong")
+    assert response.status_code == 401
+    assert "rf_access" not in response.cookies
 
 
-def test_refresh_token_returns_new_access_token(api, customer):
-    tokens = api.post("/api/v1/auth/token/", {"username": "anna", "password": "s3cret-Pass-123"}).json()
-    response = api.post("/api/v1/auth/token/refresh/", {"refresh": tokens["refresh"]})
-    assert response.status_code == 200 and "access" in response.json()
+def test_refresh_with_a_body_token_returns_new_cookies(api, customer):
+    refresh = login(api).cookies["rf_refresh"].value
+    fresh = APIClient()
+    response = fresh.post("/api/v1/auth/token/refresh/", {"refresh": refresh})
+    assert response.status_code == 200 and "rf_access" in response.cookies
+    assert "access" not in response.json()
 
 
 def test_refresh_for_deleted_user_is_401_not_500(api, customer):
-    tokens = api.post("/api/v1/auth/token/", {"username": "anna", "password": "s3cret-Pass-123"}).json()
+    refresh = login(api).cookies["rf_refresh"].value
     customer.delete()
-    assert api.post("/api/v1/auth/token/refresh/", {"refresh": tokens["refresh"]}).status_code == 401
+    assert APIClient().post("/api/v1/auth/token/refresh/", {"refresh": refresh}).status_code == 401
 
 
 def test_me_requires_authentication(api):

@@ -1,16 +1,18 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
-import { tokens } from './tokens'
 
 /**
- * Zentrale Axios-Instanz. Alle API-Aufrufe laufen über diese Datei,
- * damit Basis-URL, Auth-Header und Token-Erneuerung an einer Stelle liegen.
+ * Zentrale Axios-Instanz. Alle API-Aufrufe laufen über diese Datei, damit Basis-URL, CSRF-Header
+ * und Erneuerung der Anmeldung an einer Stelle liegen.
+ *
+ * Die Tokens liegen in httpOnly-Cookies, die der Browser selbst mitschickt (`withCredentials`).
+ * JavaScript sieht sie nie; ein eingeschleustes Skript kann sie also nicht stehlen.
  */
 const baseURL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api/v1'
 
 // Ohne Zeitlimit bliebe die Oberfläche bei einem hängenden Server unbegrenzt im Ladezustand.
-export const api = axios.create({ baseURL, timeout: 10_000 })
+export const api = axios.create({ baseURL, timeout: 10_000, withCredentials: true })
 
-type Retriable = InternalAxiosRequestConfig & { _retried?: boolean }
+type Retriable = InternalAxiosRequestConfig & { _retried?: boolean; _csrfRetried?: boolean }
 
 let onAuthLost: () => void = () => {}
 /** Der Auth-Store registriert hier, was bei endgültig abgelaufener Anmeldung passieren soll. */
@@ -18,49 +20,84 @@ export const setAuthLostHandler = (handler: () => void): void => {
   onAuthLost = handler
 }
 
-api.interceptors.request.use((config) => {
-  const access = tokens.access
-  if (access) config.headers.Authorization = `Bearer ${access}`
+/** Lesbarer Hinweis ohne Geheimnis, den das Backend beim Anmelden setzt: lohnt es sich, das Profil zu laden? */
+export const hasSessionHint = (): boolean => typeof document !== 'undefined' && /(?:^|;\s*)rf_session=1/.test(document.cookie)
+
+// CSRF-Token nur im Arbeitsspeicher: Ändernde Anfragen müssen es im Header mitschicken, weil Cookies sonst
+// von fremden Seiten aus mitgeschickt würden.
+let csrfToken: string | null = null
+let csrfPending: Promise<string> | null = null
+
+const SAFE_METHODS = new Set(['get', 'head', 'options'])
+
+const fetchCsrfToken = (): Promise<string> => {
+  csrfPending ??= axios
+    .get<{ csrfToken: string }>(`${baseURL}/auth/csrf/`, { withCredentials: true, timeout: 10_000 })
+    .then(({ data }) => {
+      csrfToken = data.csrfToken
+      return data.csrfToken
+    })
+    .finally(() => {
+      csrfPending = null
+    })
+  return csrfPending
+}
+
+api.interceptors.request.use(async (config) => {
+  if (!SAFE_METHODS.has((config.method ?? 'get').toLowerCase())) {
+    config.headers['X-CSRFToken'] = csrfToken ?? (await fetchCsrfToken())
+  }
   return config
 })
 
-// Mehrere gleichzeitige 401er teilen sich eine einzige Refresh-Anfrage.
-let refreshing: Promise<string> | null = null
+// Mehrere gleichzeitige 401er teilen sich eine einzige Erneuerung.
+let refreshing: Promise<void> | null = null
 
-const refreshAccessToken = (): Promise<string> => {
-  const refresh = tokens.refresh
-  if (!refresh) return Promise.reject(new Error('Kein Refresh-Token'))
-  refreshing ??= axios
-    .post<{ access: string; refresh?: string }>(`${baseURL}/auth/token/refresh/`, { refresh })
-    .then(({ data }) => {
-      tokens.set(data.access, data.refresh)
-      return data.access
-    })
+const refreshSession = (): Promise<void> => {
+  refreshing ??= api
+    .post('/auth/token/refresh/')
+    .then(() => undefined)
     .finally(() => {
       refreshing = null
     })
   return refreshing
 }
 
+const AUTH_PATHS = ['/auth/token', '/auth/logout', '/auth/csrf']
+
 api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const original = error.config as Retriable | undefined
-    const isAuthCall = original?.url?.includes('/auth/token')
-    if (error.response?.status === 401 && original && !original._retried && !isAuthCall && tokens.refresh) {
+    if (!original) return Promise.reject(error)
+    const status = error.response?.status
+    const isAuthCall = AUTH_PATHS.some((path) => original.url?.includes(path))
+
+    // Das CSRF-Token passt nicht mehr (z. B. Cookies gelöscht): einmal neu holen und wiederholen.
+    const detail = JSON.stringify(error.response?.data ?? '')
+    if (status === 403 && detail.includes('CSRF') && !original._csrfRetried) {
+      original._csrfRetried = true
+      csrfToken = null
+      return api(original)
+    }
+
+    if (status === 401 && !original._retried && !isAuthCall && hasSessionHint()) {
       original._retried = true
       try {
-        const access = await refreshAccessToken()
-        original.headers.Authorization = `Bearer ${access}`
+        await refreshSession()
         return api(original)
       } catch {
-        tokens.clear()
         onAuthLost()
       }
     }
     return Promise.reject(error)
   },
 )
+
+/** Für Tests: vergisst das gemerkte CSRF-Token. */
+export const resetCsrfToken = (): void => {
+  csrfToken = null
+}
 
 export interface HealthResponse {
   status: string

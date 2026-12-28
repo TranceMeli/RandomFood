@@ -39,8 +39,9 @@ def other_customer(db):
 @pytest.fixture
 def auth(api, customer):
     """Angemeldeter API-Client (Kunde „anna“)."""
-    token = api.post("/api/v1/auth/token/", {"username": "anna", "password": "s3cret-Pass-123"}).json()["access"]
-    api.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+    # Die Tokens stehen nur in Cookies; API-Clients dürfen sie als Bearer-Header schicken.
+    response = api.post("/api/v1/auth/token/", {"username": "anna", "password": "s3cret-Pass-123"})
+    api.credentials(HTTP_AUTHORIZATION=f"Bearer {response.cookies['rf_access'].value}")
     return api
 
 

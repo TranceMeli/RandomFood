@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import * as favoritesApi from '@/services/favoritesApi'
-import { tokens } from '@/services/tokens'
+import { useAuthStore } from './auth'
 
 const STORAGE_KEY = 'randomfood:favorites'
 
@@ -37,7 +37,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
     const previous = dishIds.value
     dishIds.value = wasFavorite ? previous.filter((d) => d !== id) : [...previous, id]
 
-    if (!tokens.access) {
+    if (!useAuthStore().isLoggedIn) {
       saveLocal(dishIds.value)
       return
     }

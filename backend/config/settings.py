@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_spectacular",
     "corsheaders",
+    "rest_framework_simplejwt.token_blacklist",
     "accounts",
     "catalog",
     "restaurants",
@@ -116,17 +117,19 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "accounts.authentication.CookieJWTAuthentication",
     ),
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticatedOrReadOnly",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "DEFAULT_THROTTLE_RATES": {"generator": "120/min", "quote": "240/min", "orders": "60/min", "guest_orders": "20/hour"},
+    "DEFAULT_THROTTLE_RATES": {"generator": "120/min", "quote": "240/min", "orders": "60/min", "guest_orders": "20/hour", "login": "10/min"},
 }
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
     "ROTATE_REFRESH_TOKENS": True,
+    # Ein benutzter Refresh-Token ist danach ungültig; Abmelden sperrt ihn ebenfalls (token_blacklist).
+    "BLACKLIST_AFTER_ROTATION": True,
 }
 
 SPECTACULAR_SETTINGS = {
@@ -139,3 +142,26 @@ SPECTACULAR_SETTINGS = {
 CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 )
+
+# --- Anmeldung per Cookie ---------------------------------------------------------------------------
+# Die Tokens liegen in httpOnly-Cookies (siehe accounts/authentication.py). Secure verlangt HTTPS und ist
+# deshalb nur im Debug-Modus aus; SameSite=Lax schickt die Cookies nicht bei fremden Formularen mit.
+AUTH_COOKIE_ACCESS = "rf_access"
+AUTH_COOKIE_REFRESH = "rf_refresh"
+AUTH_COOKIE_SESSION = "rf_session"
+AUTH_COOKIE_SECURE = env_bool("AUTH_COOKIE_SECURE", not DEBUG)
+AUTH_COOKIE_SAMESITE = os.environ.get("AUTH_COOKIE_SAMESITE", "Lax")
+# Nur nötig, wenn App und API auf verschiedenen Subdomains liegen (z. B. ".example.com"); sonst gilt der Host der API.
+AUTH_COOKIE_DOMAIN = os.environ.get("AUTH_COOKIE_DOMAIN") or None
+
+# Das Frontend läuft auf einer anderen Adresse und muss Cookies mitschicken dürfen (nur für die genannten Ursprünge).
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+CSRF_COOKIE_SECURE = AUTH_COOKIE_SECURE
+CSRF_COOKIE_SAMESITE = AUTH_COOKIE_SAMESITE
+
+# Nur für die automatisierten Browser-Tests (Playwright) und nur im Debug-Modus: Das echte Passwort-Hashing und
+# die Rate-Limits machen viele Anmeldungen und Bestellungen hintereinander langsam bzw. unmöglich.
+if DEBUG and env_bool("DJANGO_E2E_MODE"):
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+    REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {name: "100000/min" for name in REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]}

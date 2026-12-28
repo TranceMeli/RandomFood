@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 from decimal import Decimal
 
 from rest_framework import serializers
@@ -184,7 +184,7 @@ class OrderSerializer(serializers.ModelSerializer):
             return []
         return sorted(allowed_transitions(request.user, obj, guest=bool(self.context.get("guest_access"))))
 
-    def get_estimated_arrival(self, obj: Order):
+    def get_estimated_arrival(self, obj: Order) -> datetime:
         return obj.scheduled_for or obj.created_at + timedelta(minutes=obj.restaurant.eta_max)
 
     def get_guest(self, obj: Order) -> bool:

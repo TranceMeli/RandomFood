@@ -146,8 +146,8 @@ watch(() => props.restaurant, load, { immediate: true })
             <span class="absolute left-0.5 top-0.5 size-5 rounded-full shadow transition-transform" :class="d.isAvailable ? 'translate-x-5 bg-white' : '-translate-x-0.5 bg-border-strong'" />
           </button>
           <div class="flex gap-1">
-            <button type="button" class="grid size-8 place-items-center rounded-full text-text-secondary hover:bg-surface-2" :aria-label="`${d.name} bearbeiten`" @click="editing = d"><Pencil class="size-4" /></button>
-            <button type="button" class="grid size-8 place-items-center rounded-full text-text-secondary hover:bg-surface-2 hover:text-danger" :aria-label="`${d.name} entfernen`" @click="remove(d)"><Trash2 class="size-4" /></button>
+            <button type="button" class="grid size-8 place-items-center rounded-full text-text-secondary hover:bg-surface-2" :aria-label="$t('{name} bearbeiten', { name: $tc(d.name) })" @click="editing = d"><Pencil class="size-4" /></button>
+            <button type="button" class="grid size-8 place-items-center rounded-full text-text-secondary hover:bg-surface-2 hover:text-danger" :aria-label="$t('{name} entfernen', { name: $tc(d.name) })" @click="remove(d)"><Trash2 class="size-4" /></button>
           </div>
         </li>
       </ul>

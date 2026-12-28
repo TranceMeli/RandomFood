@@ -15,11 +15,9 @@ const favorites = useFavoritesStore()
 </script>
 
 <template>
-  <article
-    class="flex gap-3 rounded-2xl border border-border bg-surface p-3 shadow-card"
-    :class="{ 'opacity-60': !dish.available }"
-  >
-    <button type="button" class="size-24 shrink-0 overflow-hidden rounded-xl" :aria-label="$t('Details zu {name}', { name: $tc(dish.name) })" @click="emit('open', dish)">
+  <!-- Nicht verfügbare Gerichte werden nur im Bild abgeblendet: Transparenz auf dem Text würde den Kontrast unter 4,5 : 1 drücken. -->
+  <article class="flex gap-3 rounded-2xl border border-border bg-surface p-3 shadow-card">
+    <button type="button" class="size-24 shrink-0 overflow-hidden rounded-xl" :class="{ 'opacity-50 grayscale': !dish.available }" :aria-label="$t('Details zu {name}', { name: $tc(dish.name) })" @click="emit('open', dish)">
       <PlaceholderImage :hue="getRestaurant(dish.restaurantId)?.hue ?? 20" :emoji="COURSE_EMOJI[dish.course]" size="sm" />
     </button>
     <div class="flex min-w-0 flex-1 flex-col">

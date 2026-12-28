@@ -4,7 +4,7 @@ All paths are under `/api/v1/`. An interactive version with examples and schemas
 
 Monetary amounts in responses are strings with two decimal places (`"10.90"`), so floating-point numbers cannot distort anything.
 
-**Access:** *public* = no sign-in needed, *signed in* = JWT in the `Authorization: Bearer …` header. Objects of other users return 404 so their existence is not revealed; a missing role returns 403.
+**Access:** *public* = no sign-in needed, *signed in* = httpOnly session cookie set by `POST auth/token/` (browser) or a JWT in the `Authorization: Bearer …` header (API clients). Changing requests that rely on the cookie also need the header `X-CSRFToken` with the token from `GET auth/csrf/`. Objects of other users return 404 so their existence is not revealed; a missing role returns 403.
 
 ## Catalog and search
 
@@ -19,7 +19,10 @@ Monetary amounts in responses are strings with two decimal places (`"10.90"`), s
 | Endpoint | Access | Purpose |
 |---|---|---|
 | `POST auth/register/` | public | Registration (always the customer role) |
-| `POST auth/token/`, `auth/token/refresh/` | public | Sign in with username or email, refresh token |
+| `POST auth/token/` | public | Sign in with username or email; sets the cookies and returns the profile, never the tokens. Limited to 10 attempts per minute |
+| `POST auth/token/refresh/` | cookie or body `refresh` | Renews both tokens (rotation); a used token is blacklisted |
+| `POST auth/logout/` | public | Clears the cookies and blocks the refresh token (204) |
+| `GET auth/csrf/` | public | Returns `csrfToken` for the `X-CSRFToken` header and sets the CSRF cookie |
 | `GET/PATCH auth/me/` | signed in | Own profile (role cannot be changed) |
 | `addresses/` (CRUD) | signed in | Own addresses |
 | `GET/POST favorites/`, `DELETE favorites/{id}/`, `POST favorites/sync/` | signed in | Favorites; `sync` adopts local favorites at sign-in |

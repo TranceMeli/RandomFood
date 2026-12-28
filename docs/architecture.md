@@ -31,8 +31,24 @@ Business logic lives in `services/` modules, not in views or serializers. The me
 - **Custom user model from the start** (`accounts.User` with `role`), because it is hard to change after the first migration.
 - **Configuration through environment variables.** Without `DJANGO_SECRET_KEY`, Django starts only in debug mode.
 - **Public IDs:** restaurants and cuisines are addressed by `slug` in the API, dishes by numeric ID. The frontend converts monetary amounts to numbers only for display.
-- **Central API layer** in the frontend (`frontend/src/services/api.ts`): auth header and a single token refresh on 401 in one place.
-- **JWT in `localStorage`** is a compromise for the prototype because it could be read via XSS. For production, an `httpOnly` cookie for the refresh token would be better.
+- **Central API layer** in the frontend (`frontend/src/services/api.ts`): CSRF header and a single session refresh on 401 in one place.
+- **Sign-in with httpOnly cookies, no tokens in the browser storage** (see [Authentication](#authentication)).
+
+## Authentication
+
+Sign-in uses JWTs, but the browser never handles them: the backend sets them as **httpOnly cookies** (`accounts/cookies.py`), so a script injected via XSS cannot read or steal them, unlike tokens in `localStorage`.
+
+| Cookie | Content | Flags | Sent to |
+|---|---|---|---|
+| `rf_access` | access token (30 min) | HttpOnly, SameSite=Lax, Secure outside debug | `/api/` |
+| `rf_refresh` | refresh token (7 days) | HttpOnly, SameSite=Lax, Secure outside debug | `/api/v1/auth/` only |
+| `rf_session` | the value `1`, no secret | readable, same lifetime | everywhere; tells the frontend whether a session exists |
+
+- **CSRF:** the browser attaches cookies by itself, so every changing request (POST, PATCH, DELETE) must carry a CSRF token in the `X-CSRFToken` header. `GET /auth/csrf/` issues it; the frontend keeps it in memory only. Django also checks the `Origin` header against `CSRF_TRUSTED_ORIGINS` (the same list as the CORS origins). Requests with an `Authorization: Bearer` header (API clients) need no CSRF token, because browsers never add that header themselves.
+- **Refresh and logout:** refresh tokens rotate; a used or logged-out token is blacklisted (`token_blacklist`), so a copied token stops working. Logging out clears all cookies.
+- **Brute force:** `POST /auth/token/` is limited to 10 attempts per minute and IP, and the error message does not reveal whether an account exists.
+- **Same site:** SameSite cookies are only sent when app and API share the same site (same registrable domain; ports do not matter). Use `localhost` for both in development, not `127.0.0.1` for one of them. For subdomains (`app.example.com`, `api.example.com`) set `AUTH_COOKIE_DOMAIN=.example.com`.
+- **What is still stored in the browser** (`localStorage`): the cart, the delivery address, local favorites of guests, the language, the dashboard sound setting and the access keys of guest orders. None of it is a sign-in credential; the guest order keys only open the one order they belong to.
 
 ## Prices and orders
 

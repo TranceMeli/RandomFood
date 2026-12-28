@@ -9,12 +9,12 @@ test.describe('Menügenerator', () => {
     await expect(page.getByText('Menüpreis pro Person')).toBeVisible()
 
     // Hauptgang fixieren, Vorspeise tauschen: der fixierte Gang darf sich nicht ändern.
-    const mainRow = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /Hauptgang (fixieren|entsperren)/ }) })
+    const mainRow = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /(Fixieren|Fixiert) Hauptgang/ }) })
     const mainBefore = await mainRow.getByRole('heading').innerText()
-    await page.getByRole('button', { name: 'Hauptgang fixieren' }).click()
-    await expect(page.getByRole('button', { name: 'Hauptgang entsperren' })).toBeVisible()
-    await page.getByRole('button', { name: 'Vorspeise austauschen' }).click()
-    await expect(page.getByRole('button', { name: 'Vorspeise austauschen' })).toBeEnabled()
+    await page.getByRole('button', { name: 'Fixieren Hauptgang' }).click()
+    await expect(page.getByRole('button', { name: 'Fixiert Hauptgang' })).toBeVisible()
+    await page.getByRole('button', { name: 'Tauschen Vorspeise' }).click()
+    await expect(page.getByRole('button', { name: 'Tauschen Vorspeise' })).toBeEnabled()
     expect(await mainRow.getByRole('heading').innerText()).toBe(mainBefore)
 
     await page.getByRole('button', { name: /Menü in den Warenkorb/ }).click()

@@ -115,33 +115,31 @@ const summaryLine = computed(() => {
               <button
                 type="button"
                 :class="[actionButton, slot.locked ? 'border-cta text-cta' : '']"
-                :aria-label="slot.locked ? $t('{course} entsperren', { course: $t(COURSE_LABELS[slot.course]) }) : $t('{course} fixieren', { course: $t(COURSE_LABELS[slot.course]) })"
                 :aria-pressed="slot.locked"
                 @click="generator.toggleLock(slot.course)"
               >
                 <Lock v-if="slot.locked" class="size-4" aria-hidden="true" />
                 <LockOpen v-else class="size-4" aria-hidden="true" />
-                {{ slot.locked ? $t('Fixiert') : $t('Fixieren') }}
+                {{ slot.locked ? $t('Fixiert') : $t('Fixieren') }}<span class="sr-only"> {{ $t(COURSE_LABELS[slot.course]) }}</span>
               </button>
               <button
                 type="button"
                 :class="actionButton"
                 :disabled="generator.busy"
-                :aria-label="$t('{course} austauschen', { course: $t(COURSE_LABELS[slot.course]) })"
                 @click="generator.swap(slot.course)"
               >
-                <RefreshCw class="size-4" aria-hidden="true" /> {{ $t('Tauschen') }}
+                <RefreshCw class="size-4" aria-hidden="true" /> {{ $t('Tauschen') }}<span class="sr-only"> {{ $t(COURSE_LABELS[slot.course]) }}</span>
               </button>
               <OverflowMenu :label="$t('Weitere Aktionen für {name}', { name: $tc(slot.dish.name) })">
-                <button type="button" role="menuitem" :class="menuItem" :aria-label="$t('Details zu {name}', { name: $tc(slot.dish.name) })" @click="emit('open-dish', slot.dish)">
-                  <Info class="size-4" aria-hidden="true" /> {{ $t('Details ansehen') }}
+                <button type="button" role="menuitem" :class="menuItem" @click="emit('open-dish', slot.dish)">
+                  <Info class="size-4" aria-hidden="true" /> {{ $t('Details ansehen') }}<span class="sr-only"> – {{ $tc(slot.dish.name) }}</span>
                 </button>
                 <button type="button" role="menuitem" :class="menuItem" @click="favorites.toggle(slot.dish.id)">
                   <Heart class="size-4" :class="favorites.isFavorite(slot.dish.id) ? 'fill-cta text-cta' : ''" aria-hidden="true" />
                   {{ favorites.isFavorite(slot.dish.id) ? $t('Aus Favoriten entfernen') : $t('Als Favorit speichern') }}
                 </button>
-                <button type="button" role="menuitem" :class="menuItem" :disabled="generator.busy" :aria-label="$t('{name} nicht mehr vorschlagen', { name: $tc(slot.dish.name) })" @click="generator.excludeDish(slot.dish.id, slot.course)">
-                  <Ban class="size-4" aria-hidden="true" /> {{ $t('Nicht mehr vorschlagen') }}
+                <button type="button" role="menuitem" :class="menuItem" :disabled="generator.busy" @click="generator.excludeDish(slot.dish.id, slot.course)">
+                  <Ban class="size-4" aria-hidden="true" /> {{ $t('Nicht mehr vorschlagen') }}<span class="sr-only"> – {{ $tc(slot.dish.name) }}</span>
                 </button>
               </OverflowMenu>
             </div>

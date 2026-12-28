@@ -36,7 +36,7 @@ onMounted(() => cart.refreshQuote())
           </p>
           <div class="mt-1.5 flex items-center justify-between">
             <QuantityStepper :model-value="line.quantity" :min="1" :label="line.name" @update:model-value="cart.setQuantity(line.key, $event)" />
-            <button type="button" class="grid size-11 place-items-center text-text-muted hover:text-danger" :aria-label="`${line.name} entfernen`" @click="cart.remove(line.key)">
+            <button type="button" class="grid size-11 place-items-center text-text-muted hover:text-danger" :aria-label="$t('{name} entfernen', { name: $tc(line.name) })" @click="cart.remove(line.key)">
               <Trash2 class="size-4" aria-hidden="true" />
             </button>
           </div>

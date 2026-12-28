@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as api from '@/services/favoritesApi'
-import { tokens } from '@/services/tokens'
+import { useAuthStore } from './auth'
 import { useFavoritesStore } from './favorites'
 
 vi.mock('@/services/favoritesApi')
@@ -9,7 +9,6 @@ vi.mock('@/services/favoritesApi')
 describe('favorites store', () => {
   beforeEach(() => {
     localStorage.clear()
-    tokens.clear()
     vi.resetAllMocks()
     setActivePinia(createPinia())
   })
@@ -26,7 +25,7 @@ describe('favorites store', () => {
   })
 
   it('speichert für angemeldete Benutzer auf dem Server', async () => {
-    tokens.set('access')
+    useAuthStore().user = { id: 1, username: 'anna' } as never
     const fav = useFavoritesStore()
     await fav.toggle('3')
     expect(api.addFavorite).toHaveBeenCalledWith('3')
@@ -36,7 +35,7 @@ describe('favorites store', () => {
   })
 
   it('macht die Änderung rückgängig, wenn der Server sie ablehnt', async () => {
-    tokens.set('access')
+    useAuthStore().user = { id: 1, username: 'anna' } as never
     vi.mocked(api.addFavorite).mockRejectedValue(new Error('abgelehnt'))
     const fav = useFavoritesStore()
     await fav.toggle('3')

@@ -151,15 +151,32 @@ The backend reads environment variables; example values are in [`.env.example`](
 | `MEDIA_DIR` | Folder for uploads | `<DATA_DIR>/media` |
 | `SEED_DEMO` | Load demo data when the Docker container starts | `true` in `.env.example` |
 | `DEMO_PASSWORD` | Password of the demo accounts (only with `DJANGO_DEBUG=true`) | `demo-pass-1234` |
-| `VITE_API_URL` | Base URL of the API (frontend) | `http://localhost:8000/api/v1` |
+| `VITE_API_URL` | Base URL of the API (frontend). Use `localhost` for app and API alike, otherwise the browser does not send the session cookies | `http://localhost:8000/api/v1` |
+| `AUTH_COOKIE_SECURE` | Send the session cookies only over HTTPS | `true` unless `DJANGO_DEBUG=true` |
+| `AUTH_COOKIE_SAMESITE` | SameSite attribute of the session cookies | `Lax` |
+| `AUTH_COOKIE_DOMAIN` | Cookie domain when app and API live on subdomains (e.g. `.example.com`) | – (host of the API) |
+| `DJANGO_E2E_MODE` | Only with `DJANGO_DEBUG=true`: fast password hashing and relaxed rate limits for the automated browser tests. Never set in production | `false` |
 
 ## Tests
+
+The tests follow a pyramid: many fast unit tests, a medium number of integration tests against the API and database, and few end-to-end tests for the critical user flows.
+
+| Level | What it checks | Where | Command |
+|---|---|---|---|
+| Unit (frontend) | Utilities, stores, API client (CSRF header, session refresh), mapping, i18n, contrast | `frontend/src/**/*.spec.ts` | `npm test` |
+| Unit and integration (backend) | Price calculation, generator, status rules, every endpoint against a test database, permissions | `backend/*/tests/` | `python -m pytest` |
+| Security | Login required (401), roles (403), httpOnly cookies, CSRF protection, token rotation and logout, tampered/expired tokens, no leaked internals, rate limits, hostile input | `backend/accounts/tests/test_cookie_auth.py`, `backend/config/tests/test_security.py`, `test_input_validation.py` | `python -m pytest` |
+| API contract and performance | OpenAPI schema is valid, query counts do not grow with the data (no N+1) | `backend/config/tests/` | `python -m pytest` |
+| End-to-end | Guest and account checkout, roles, menu management, language, errors | `frontend/e2e/*.e2e.ts` | `npm run test:e2e` |
+| Accessibility | axe (WCAG 2.2 A/AA) on all main pages, keyboard operation, focus handling | `frontend/e2e/accessibility.e2e.ts` | `npm run test:e2e` |
+| Cross-browser and mobile | Core flows in Firefox and WebKit, layout on a phone (Pixel 7) | Playwright projects | `npm run test:e2e` |
 
 Backend:
 
 ```powershell
 cd backend
 .\.venv\Scripts\python -m pytest
+.\.venv\Scripts\python manage.py makemigrations --check --dry-run
 ```
 
 Frontend:
@@ -171,20 +188,38 @@ npm test          # Vitest
 npm run build     # type check (vue-tsc) and production build
 ```
 
-End-to-end with Playwright (run `npx playwright install chromium` once):
+End-to-end with Playwright (run `npx playwright install chromium firefox webkit` once):
 
 ```powershell
 cd frontend
-npm run test:e2e
+npm run test:e2e                          # all browsers
+npx playwright test --project=desktop     # Chromium only (fastest)
 ```
 
 The E2E tests start their own backend (port 8866, fresh database in the temp folder) and frontend (port 5288); your development data stays untouched.
+
+### Test dashboard
+
+One command runs everything and builds a single HTML page from the results:
+
+```powershell
+python scripts/test_dashboard.py            # quality gates, backend, frontend and all browsers (several minutes)
+python scripts/test_dashboard.py --skip e2e # without the slow browser tests
+python scripts/test_dashboard.py --open     # open the page afterwards
+```
+
+The page is `test-report/index.html` (not committed). It shows the overall result, the test pyramid by layer (unit, integration, security, API contract, performance, end-to-end, accessibility), the quality gates (lint, types, build, migrations, dependency audit), the browser matrix, failures with their messages, the slowest tests, a searchable list of every test, and a trend over the last runs (`test-report/history.json`). In CI the workflow `test-dashboard.yml` publishes it as a downloadable artifact (manually and weekly).
+
+Automated accessibility checks find only part of the problems; operation with a screen reader still has to be checked by hand.
+
+The CI workflow (`.github/workflows/ci.yml`) runs all of this on every push and pull request, plus `pip-audit` and `npm audit` for known vulnerabilities in the dependencies.
 
 Notes for development:
 
 - The demo data comes from `frontend/src/data/mock/`. After changing it, `node scripts/export-mock-catalog.ts` (in the `frontend` folder) regenerates `backend/catalog/fixtures/demo_catalog.json`.
 - `npm run screenshots` (in `frontend`) records the README screenshots again into `docs/screenshots/`.
 - New UI texts need an English translation in `frontend/src/i18n/en.ts`; a test reports missing entries.
+- Every bug fix gets a test that fails without the fix.
 
 ## Contributing
 

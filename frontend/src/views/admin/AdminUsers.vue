@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/i18n'
 import { onMounted, ref, watch } from 'vue'
 import { useToast } from '@/composables/useToast'
 import { listUsers, updateUser, type ManagedUser } from '@/services/manageApi'
@@ -33,7 +34,7 @@ async function change(u: ManagedUser, patch: { role?: ManagedUser['role']; isAct
   try {
     const updated = await updateUser(u.id, patch)
     users.value = users.value.map((x) => (x.id === u.id ? updated : x))
-    show(`${u.username} aktualisiert`)
+    show(t('{name} aktualisiert', { name: u.username }))
   } catch (e) {
     show(apiErrorMessage(e))
     await load()

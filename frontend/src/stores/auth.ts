@@ -1,8 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import * as authApi from '@/services/authApi'
-import { setAuthLostHandler } from '@/services/api'
-import { tokens } from '@/services/tokens'
+import { hasSessionHint, setAuthLostHandler } from '@/services/api'
 import type { User } from '@/types'
 import { useDeliveryAddressStore } from './deliveryAddress'
 import { useFavoritesStore } from './favorites'
@@ -12,22 +11,20 @@ export const useAuthStore = defineStore('auth', () => {
   const isLoggedIn = computed(() => user.value !== null)
   const displayName = computed(() => user.value?.first_name || user.value?.username || '')
 
-  /** Beim Start: vorhandenen Token nutzen, um den Benutzer zu laden. */
+  /** Beim Start: Läuft eine Sitzung (Hinweis-Cookie), das Profil laden; die Tokens selbst sieht JavaScript nie. */
   async function restore(): Promise<void> {
-    if (!tokens.access && !tokens.refresh) return
+    if (!hasSessionHint()) return
     try {
       user.value = await authApi.fetchMe()
       void useFavoritesStore().onLogin()
       void useDeliveryAddressStore().adoptDefault()
     } catch {
-      logout()
+      forget()
     }
   }
 
   async function login(identifier: string, password: string): Promise<void> {
-    const { access, refresh } = await authApi.login(identifier, password)
-    tokens.set(access, refresh)
-    user.value = await authApi.fetchMe()
+    user.value = await authApi.login(identifier, password)
     void useFavoritesStore().onLogin()
     void useDeliveryAddressStore().adoptDefault()
   }
@@ -41,14 +38,28 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = await authApi.updateMe(patch)
   }
 
-  function logout(): void {
-    tokens.clear()
+  /** Vergisst den Benutzer im Browser (Zustand und Favoriten), ohne den Server zu fragen. */
+  function forget(): void {
     user.value = null
     useFavoritesStore().onLogout()
   }
 
-  // Läuft die Anmeldung endgültig ab (Refresh fehlgeschlagen), sauber abmelden.
-  setAuthLostHandler(logout)
+  /**
+   * Meldet ab: Der Server löscht die Cookies und sperrt den Refresh-Token. Erst danach wird die Oberfläche
+   * abgemeldet, sonst könnte ein sofortiges Neuladen die Anfrage abbrechen und die Sitzung bliebe bestehen.
+   */
+  async function logout(): Promise<void> {
+    try {
+      await authApi.logout()
+    } catch {
+      // Server nicht erreichbar: Die Cookies laufen von selbst ab; angemeldet ist hier niemand mehr.
+    } finally {
+      forget()
+    }
+  }
+
+  // Läuft die Anmeldung endgültig ab (Erneuern fehlgeschlagen), sauber abmelden.
+  setAuthLostHandler(() => void logout())
 
   return { user, isLoggedIn, displayName, restore, login, register, updateProfile, logout }
 })

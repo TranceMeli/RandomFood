@@ -60,7 +60,7 @@ function remove() {
       <button
         type="button"
         class="flex min-h-11 min-w-0 items-center gap-2 text-sm text-text-primary hover:text-cta"
-        :aria-label="store.address ? $t('Lieferadresse ändern, aktuell {label}', { label: store.label }) : $t('Lieferadresse festlegen')"
+        :aria-label="$t('Liefern an: {label}. Lieferadresse ändern', { label: store.address ? store.label : $t('Adresse wählen') })"
         data-testid="address-button"
         @click="show_"
       >

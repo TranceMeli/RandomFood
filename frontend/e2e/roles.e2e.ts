@@ -1,20 +1,14 @@
 import { expect, test } from '@playwright/test'
-import { fillCartFromRestaurant, fillDeliveryData, login } from './helpers.ts'
+import { login, placeOrder } from './api.ts'
 
 test.describe('Rollen und Zugriffsschutz', () => {
   test('Restaurant bestätigt eine Bestellung, der Kunde sieht den neuen Status', async ({ browser }) => {
-    // Kunde bestellt.
+    // Kunde bestellt (die Bestellstrecke selbst prüfen die Checkout-Tests; hier geht es um die Rollen).
     const customer = await (await browser.newContext()).newPage()
     await login(customer, 'demo-kunde')
-    await expect(customer.getByRole('link', { name: /Konto|demo-kunde/ }).first()).toBeVisible()
-    await fillCartFromRestaurant(customer)
-    await customer.goto('/checkout')
-    await fillDeliveryData(customer)
-    await customer.getByRole('button', { name: 'Weiter zu Zeit und Zahlung' }).click()
-    await customer.getByRole('button', { name: 'Weiter zur Prüfung' }).click()
-    await customer.getByRole('button', { name: 'Bestellung abschließen' }).click()
-    await expect(customer.getByRole('heading', { name: 'Danke für deine Bestellung!' })).toBeVisible()
-    const reference = (await customer.getByTestId('order-reference').innerText()).trim()
+    const { reference } = await placeOrder(customer)
+    await customer.goto(`/orders/${reference}`)
+    await expect(customer.getByTestId('order-status')).toContainText('Ausstehend')
 
     // Restaurant bestätigt.
     const owner = await (await browser.newContext()).newPage()
@@ -28,12 +22,11 @@ test.describe('Rollen und Zugriffsschutz', () => {
 
     // Kunde sieht den Status nach dem Neuladen.
     await customer.reload()
-    await expect(customer.getByText('Bestätigt').first()).toBeVisible()
+    await expect(customer.getByTestId('order-status')).toContainText('Bestätigt')
   })
 
   test('Kunden erreichen weder Restaurant- noch Administratorbereich', async ({ page }) => {
     await login(page, 'demo-kunde')
-    await expect(page).toHaveURL('/')
     await page.goto('/restaurant')
     await expect(page).toHaveURL(/\/account$/)
     await page.goto('/admin/users')
