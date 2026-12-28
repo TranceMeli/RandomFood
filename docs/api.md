@@ -23,6 +23,7 @@ Monetary amounts in responses are strings with two decimal places (`"10.90"`), s
 | `POST auth/token/refresh/` | cookie or body `refresh` | Renews both tokens (rotation); a used token is blacklisted |
 | `POST auth/logout/` | public | Clears the cookies and blocks the refresh token (204) |
 | `GET auth/csrf/` | public | Returns `csrfToken` for the `X-CSRFToken` header and sets the CSRF cookie |
+| `GET/PUT session/state/` | public | Per-browser session state: `cart`, `address`, `favorites`, `guestOrders` (all optional, size-limited; `PUT` replaces only the fields sent and needs `X-CSRFToken`) |
 | `GET/PATCH auth/me/` | signed in | Own profile (role cannot be changed) |
 | `addresses/` (CRUD) | signed in | Own addresses |
 | `GET/POST favorites/`, `DELETE favorites/{id}/`, `POST favorites/sync/` | signed in | Favorites; `sync` adopts local favorites at sign-in |

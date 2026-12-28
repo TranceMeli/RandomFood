@@ -55,18 +55,10 @@ const sorted = computed(() => {
 })
 
 // Ton bei neuen Bestellungen: Browser erlauben Audio erst nach einer Handlung, daher wird er per Schalter aktiviert.
-const SOUND_KEY = 'randomfood.orderSound'
-const soundOn = ref(readSound())
+// Nur im Speicher: gilt bis zum Neuladen (kein localStorage).
+const soundOn = ref(false)
 let audio: AudioContext | undefined
 let knownPending: Set<string> | null = null
-
-function readSound(): boolean {
-  try {
-    return localStorage.getItem(SOUND_KEY) === 'on'
-  } catch {
-    return false
-  }
-}
 
 function beep() {
   try {
@@ -86,11 +78,6 @@ function beep() {
 
 function toggleSound() {
   soundOn.value = !soundOn.value
-  try {
-    localStorage.setItem(SOUND_KEY, soundOn.value ? 'on' : 'off')
-  } catch {
-    // Die Einstellung gilt dann nur bis zum Neuladen.
-  }
   if (soundOn.value) beep() // Vorschau und erlaubt Audio durch die Nutzerhandlung
 }
 

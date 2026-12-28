@@ -1,13 +1,12 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { getBrowserState, saveBrowserState } from '@/services/browserState'
 import * as favoritesApi from '@/services/favoritesApi'
 import { useAuthStore } from './auth'
 
-const STORAGE_KEY = 'randomfood:favorites'
-
 const loadLocal = (): string[] => {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    const parsed: unknown = getBrowserState('favorites') ?? []
     return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : []
   } catch {
     return []
@@ -15,16 +14,11 @@ const loadLocal = (): string[] => {
 }
 
 const saveLocal = (ids: string[]): void => {
-  try {
-    if (ids.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(ids))
-    else localStorage.removeItem(STORAGE_KEY)
-  } catch {
-    // Speicher nicht verfügbar: Favoriten gelten dann nur für diese Sitzung.
-  }
+  saveBrowserState({ favorites: ids })
 }
 
 /**
- * Favorisierte Gerichte. Gäste speichern lokal im Browser, angemeldete Benutzer auf dem Server.
+ * Favorisierte Gerichte. Gäste speichern in der Server-Session, angemeldete Benutzer auf dem Server.
  * Beim Login werden lokale Favoriten in das Konto übernommen.
  */
 export const useFavoritesStore = defineStore('favorites', () => {

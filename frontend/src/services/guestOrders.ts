@@ -1,14 +1,14 @@
 /**
- * Gast-Bestellungen: Der geheime Schlüssel einer Bestellung wird im Browser gemerkt, damit die Seite
+ * Gast-Bestellungen: Der geheime Schlüssel einer Bestellung wird in der Server-Session gemerkt, damit die Seite
  * auch nach einem Neuladen wieder auf die Bestellung zugreifen kann. Er ist nur für diese eine Bestellung gültig.
  */
-const KEY = 'randomfood:guest-orders'
+import { getBrowserState, saveBrowserState } from './browserState'
 
 type Stored = Record<string, string>
 
 const read = (): Stored => {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? '{}')
+    const parsed: unknown = getBrowserState('guestOrders') ?? {}
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Stored) : {}
   } catch {
     return {}
@@ -16,11 +16,7 @@ const read = (): Stored => {
 }
 
 const write = (value: Stored): void => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(value))
-  } catch {
-    // Speicher nicht verfügbar: Der Link mit Schlüssel bleibt trotzdem nutzbar.
-  }
+  saveBrowserState({ guestOrders: value })
 }
 
 export const guestOrders = {

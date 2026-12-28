@@ -48,14 +48,14 @@ Sign-in uses JWTs, but the browser never handles them: the backend sets them as 
 - **Refresh and logout:** refresh tokens rotate; a used or logged-out token is blacklisted (`token_blacklist`), so a copied token stops working. Logging out clears all cookies.
 - **Brute force:** `POST /auth/token/` is limited to 10 attempts per minute and IP, and the error message does not reveal whether an account exists.
 - **Same site:** SameSite cookies are only sent when app and API share the same site (same registrable domain; ports do not matter). Use `localhost` for both in development, not `127.0.0.1` for one of them. For subdomains (`app.example.com`, `api.example.com`) set `AUTH_COOKIE_DOMAIN=.example.com`.
-- **What is still stored in the browser** (`localStorage`): the cart, the delivery address, local favorites of guests, the language, the dashboard sound setting and the access keys of guest orders. None of it is a sign-in credential; the guest order keys only open the one order they belong to.
+- **No browser storage at all:** the frontend uses neither `localStorage` nor `sessionStorage` (an ESLint rule enforces it). The cart, delivery address, guest favorites and guest order access keys live in the Django session (`accounts/browser_state.py`, `PUT/GET session/state/`). The browser only holds the httpOnly `sessionid` cookie, and the state is size-limited and validated. The language is a plain `rf_lang` cookie, and the dashboard sound toggle is kept in memory only. The one exception is Vue Router's scroll position in `sessionStorage`, which holds no user data.
 
 ## Prices and orders
 
 - The client sends only dish IDs, options, notes and quantities. `orders/services/pricing.py` calculates all amounts with `Decimal` from the database, checks availability, the single-restaurant rule, options, minimum order value and opening hours, and runs inside the order transaction.
 - **Payment:** a simulated provider behind `get_gateway().charge(...)`. Card and PayPal count as paid immediately; cash is booked on "Delivered". If the provider declines, everything is rolled back and no half-finished order remains. Payment data is never collected.
 - **Snapshots:** items, delivery data and restaurant name are captured when the order is placed. Later changes to the catalog or profile do not change existing orders, and deleted dishes leave them untouched.
-- **Cart in the browser:** it lives in `localStorage` and is checked and priced by the server via `cart/quote/` on every change. So there is no cart data model and no synchronization; a server-side cart would only be needed for carts shared across devices.
+- **Cart in the session:** the cart is kept in the server session (guests too) and priced by the server via `cart/quote/` on every change. There is no cart data model; carts do not follow a user across devices. The frontend loads the state once at startup and saves changes debounced, and immediately (`fetch` with `keepalive`) when the page is left.
 - **Duplicate orders:** every checkout attempt has an `idempotency_key`; a double click or retry returns the same order.
 - **Status flow:** see the [API overview](api.md#status-changes). Every change is logged as an `OrderStatusEvent`. The frontend polls the status every 15 seconds, without WebSockets.
 
@@ -110,7 +110,7 @@ Access is controlled through querysets (`management/permissions.py`, `owned_rest
 The UI is available in German and English without an additional library (`frontend/src/i18n/`):
 
 - The German original text is also the key: `$t('Zur Kasse')` in templates, `t('…')` in scripts. For English, `en.ts` looks the text up; if an entry is missing, the German text stays. Placeholders are written in curly braces (`{name}`).
-- The language is a reactive value: switching it updates all texts, prices (`€12.90` instead of `12,90 €`) and dates immediately. It is stored in `localStorage`; without an entry, the browser language applies.
+- The language is a reactive value: switching it updates all texts, prices (`€12.90` instead of `12,90 €`) and dates immediately. It is stored in the `rf_lang` cookie; without one, the browser language applies.
 - The backend returns German messages. The frontend translates them using fixed texts and patterns with numbers and names (`serverMessages.ts`); unknown messages stay German. The reason: messages originate in many places in the backend, and server-side translation would need GNU gettext in the build.
 - Catalog data (dishes, descriptions, restaurant names) stays German because it is test data. Cuisine names, courses, allergens and statuses are translated.
 - A test (`i18n.spec.ts`) checks that every text used in the code, every fixed label and every translation exists with the same placeholders.

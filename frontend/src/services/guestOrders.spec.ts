@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { seedBrowserState } from './browserState'
 import { guestOrders } from './guestOrders'
 
-describe('Gast-Bestellungen im Browser', () => {
-  beforeEach(() => localStorage.clear())
+describe('Gast-Bestellungen in der Session', () => {
+  beforeEach(() => seedBrowserState({}))
 
   it('merkt sich Schlüssel je Bestellung und liefert die zuletzt gemerkte', () => {
     guestOrders.remember('RF-AAAA1111', 'tok-a')
@@ -21,10 +22,8 @@ describe('Gast-Bestellungen im Browser', () => {
     expect(guestOrders.tokenFor('RF-11')).toBeNull()
   })
 
-  it('übersteht kaputte Daten im Speicher', () => {
-    localStorage.setItem('randomfood:guest-orders', '{kaputt')
-    expect(guestOrders.latest()).toBeNull()
-    localStorage.setItem('randomfood:guest-orders', '[1,2]')
+  it('übersteht kaputte Daten im Zustand', () => {
+    seedBrowserState({ guestOrders: [1, 2] as never })
     expect(guestOrders.tokenFor('x')).toBeNull()
   })
 })

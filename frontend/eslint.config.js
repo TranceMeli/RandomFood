@@ -15,6 +15,15 @@ export default tseslint.config(
   { languageOptions: { globals: globals.browser } },
   { files: ['e2e/**/*.mjs', 'playwright.config.ts'], languageOptions: { globals: globals.node } },
   {
+    // Kein Browser-Speicher: Zustand liegt in der Server-Session (services/browserState.ts), Zugangsdaten in httpOnly-Cookies.
+    files: ['src/**/*.{ts,vue}'],
+    ignores: ['src/**/*.spec.ts'],
+    rules: {
+      'no-restricted-globals': ['error', { name: 'localStorage', message: 'Kein localStorage: siehe services/browserState.ts.' }, { name: 'sessionStorage', message: 'Kein sessionStorage: siehe services/browserState.ts.' }],
+      'no-restricted-properties': ['error', { object: 'window', property: 'localStorage', message: 'Kein localStorage.' }, { object: 'window', property: 'sessionStorage', message: 'Kein sessionStorage.' }],
+    },
+  },
+  {
     // Reine Formatierungsregeln sind nicht Aufgabe von ESLint.
     rules: {
       'vue/singleline-html-element-content-newline': 'off',

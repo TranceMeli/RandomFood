@@ -2,11 +2,10 @@ import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { getRestaurant } from '@/data/catalog'
 import { apiErrorMessage } from '@/utils/errors'
+import { getBrowserState, saveBrowserState } from '@/services/browserState'
 import { quoteCart, type Quote } from '@/services/ordersApi'
 import type { CartLine } from '@/types'
 import { round2 } from '@/utils/format'
-
-const STORAGE_KEY = 'randomfood:cart'
 
 const isLine = (l: unknown): l is CartLine => {
   const x = l as CartLine
@@ -22,7 +21,7 @@ const isLine = (l: unknown): l is CartLine => {
 
 const load = (): CartLine[] => {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    const parsed: unknown = getBrowserState('cart') ?? []
     // Ältere Warenkörbe ohne Anmerkung werden ergänzt statt verworfen.
     return Array.isArray(parsed) ? parsed.filter(isLine).map((l) => ({ ...l, note: typeof l.note === 'string' ? l.note : '' })) : []
   } catch {
@@ -157,11 +156,7 @@ export const useCartStore = defineStore('cart', () => {
   watch(
     lines,
     (value) => {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
-      } catch {
-        // Speicher nicht verfügbar: Der Warenkorb gilt dann nur für diese Sitzung.
-      }
+      saveBrowserState({ cart: value })
       clearTimeout(timer)
       timer = setTimeout(refreshQuote, 250)
     },

@@ -19,7 +19,7 @@ test.describe('Sprachumschaltung', () => {
   })
 
   test('englische Fehlermeldung des Generators bei zu kleinem Budget', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('randomfood.locale', 'en'))
+    await page.addInitScript(() => document.cookie = 'rf_lang=en; Path=/')
     await page.goto('/menu-generator')
     await page.getByLabel('Budget per person').fill('10')
     await page.getByRole('button', { name: '4 courses' }).click()

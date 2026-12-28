@@ -1,8 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { getBrowserState, saveBrowserState } from '@/services/browserState'
 import { listAddresses } from '@/services/addressApi'
-
-const KEY = 'randomfood:delivery-address'
 
 export interface DeliveryAddress {
   street: string
@@ -12,7 +11,7 @@ export interface DeliveryAddress {
 
 const load = (): DeliveryAddress | null => {
   try {
-    const parsed = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<DeliveryAddress> | null
+    const parsed = getBrowserState('address') as Partial<DeliveryAddress> | null | undefined
     return parsed && parsed.street && parsed.zip && parsed.city ? { street: parsed.street, zip: parsed.zip, city: parsed.city } : null
   } catch {
     return null
@@ -20,7 +19,7 @@ const load = (): DeliveryAddress | null => {
 }
 
 /**
- * Aktuelle Lieferadresse (sichtbar in der Kopfzeile). Gäste speichern sie im Browser; angemeldete Nutzer
+ * Aktuelle Lieferadresse (sichtbar in der Kopfzeile). Sie liegt in der Server-Session (kein localStorage); angemeldete Nutzer
  * übernehmen ihre Standardadresse, solange sie noch keine gewählt haben.
  */
 export const useDeliveryAddressStore = defineStore('deliveryAddress', () => {
@@ -29,12 +28,7 @@ export const useDeliveryAddressStore = defineStore('deliveryAddress', () => {
 
   function set(next: DeliveryAddress | null): void {
     address.value = next
-    try {
-      if (next) localStorage.setItem(KEY, JSON.stringify(next))
-      else localStorage.removeItem(KEY)
-    } catch {
-      // Speicher nicht verfügbar: Die Adresse gilt nur für diese Sitzung.
-    }
+    saveBrowserState({ address: next })
   }
 
   /** Nach dem Login: Standardadresse des Kontos übernehmen, falls noch keine Adresse gewählt ist. */

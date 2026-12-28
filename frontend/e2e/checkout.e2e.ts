@@ -21,7 +21,7 @@ test.describe('Bestellen als Gast', () => {
 
     // Der Link mit Schlüssel funktioniert auch ohne gemerkten Browserzustand.
     const url = page.url()
-    await page.evaluate(() => localStorage.clear())
+    await page.context().clearCookies()
     await page.goto(url)
     await expect(page.getByTestId('order-reference')).toBeVisible()
 

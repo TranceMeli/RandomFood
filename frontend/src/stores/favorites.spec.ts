@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as api from '@/services/favoritesApi'
+import { getBrowserState, seedBrowserState } from '@/services/browserState'
 import { useAuthStore } from './auth'
 import { useFavoritesStore } from './favorites'
 
@@ -8,19 +9,19 @@ vi.mock('@/services/favoritesApi')
 
 describe('favorites store', () => {
   beforeEach(() => {
-    localStorage.clear()
+    seedBrowserState({})
     vi.resetAllMocks()
     setActivePinia(createPinia())
   })
 
-  it('speichert Favoriten von Gästen lokal und ruft die API nicht auf', async () => {
+  it('speichert Favoriten von Gästen in der Session und ruft die API nicht auf', async () => {
     const fav = useFavoritesStore()
     await fav.toggle('7')
     expect(fav.isFavorite('7')).toBe(true)
-    expect(JSON.parse(localStorage.getItem('randomfood:favorites') ?? '[]')).toEqual(['7'])
+    expect(getBrowserState('favorites')).toEqual(['7'])
     await fav.toggle('7')
     expect(fav.isFavorite('7')).toBe(false)
-    expect(localStorage.getItem('randomfood:favorites')).toBeNull()
+    expect(getBrowserState('favorites')).toEqual([])
     expect(api.addFavorite).not.toHaveBeenCalled()
   })
 
@@ -31,7 +32,7 @@ describe('favorites store', () => {
     expect(api.addFavorite).toHaveBeenCalledWith('3')
     await fav.toggle('3')
     expect(api.removeFavorite).toHaveBeenCalledWith('3')
-    expect(localStorage.getItem('randomfood:favorites')).toBeNull()
+    expect(getBrowserState('favorites')).toBeUndefined()
   })
 
   it('macht die Änderung rückgängig, wenn der Server sie ablehnt', async () => {
@@ -42,15 +43,15 @@ describe('favorites store', () => {
     expect(fav.isFavorite('3')).toBe(false)
   })
 
-  it('übernimmt lokale Favoriten beim Login ins Konto und leert den lokalen Speicher', async () => {
-    localStorage.setItem('randomfood:favorites', JSON.stringify(['1', '2']))
+  it('übernimmt lokale Favoriten beim Login ins Konto und leert die lokale Liste', async () => {
+    seedBrowserState({ favorites: ['1', '2'] })
     setActivePinia(createPinia())
     vi.mocked(api.syncFavorites).mockResolvedValue(['1', '2', '9'])
     const fav = useFavoritesStore()
     await fav.onLogin()
     expect(api.syncFavorites).toHaveBeenCalledWith(['1', '2'])
     expect(fav.dishIds).toEqual(['1', '2', '9'])
-    expect(localStorage.getItem('randomfood:favorites')).toBeNull()
+    expect(getBrowserState('favorites')).toEqual([])
   })
 
   it('lädt ohne lokale Favoriten nur den Serverstand und leert sich beim Logout', async () => {
@@ -64,12 +65,12 @@ describe('favorites store', () => {
   })
 
   it('behält lokale Favoriten, wenn der Server beim Login nicht erreichbar ist', async () => {
-    localStorage.setItem('randomfood:favorites', JSON.stringify(['1']))
+    seedBrowserState({ favorites: ['1'] })
     setActivePinia(createPinia())
     vi.mocked(api.syncFavorites).mockRejectedValue(new Error('offline'))
     const fav = useFavoritesStore()
     await fav.onLogin()
     expect(fav.dishIds).toEqual(['1'])
-    expect(localStorage.getItem('randomfood:favorites')).not.toBeNull()
+    expect(getBrowserState('favorites')).toEqual(['1'])
   })
 })

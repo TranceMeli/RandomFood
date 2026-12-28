@@ -121,7 +121,7 @@ REST_FRAMEWORK = {
     ),
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticatedOrReadOnly",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "DEFAULT_THROTTLE_RATES": {"generator": "120/min", "quote": "240/min", "orders": "60/min", "guest_orders": "20/hour", "login": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"generator": "120/min", "quote": "240/min", "orders": "60/min", "guest_orders": "20/hour", "login": "10/min", "browser_state": "120/min"},
 }
 
 SIMPLE_JWT = {
@@ -157,6 +157,9 @@ AUTH_COOKIE_DOMAIN = os.environ.get("AUTH_COOKIE_DOMAIN") or None
 # Das Frontend läuft auf einer anderen Adresse und muss Cookies mitschicken dürfen (nur für die genannten Ursprünge).
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+SESSION_COOKIE_SECURE = AUTH_COOKIE_SECURE
+SESSION_COOKIE_SAMESITE = AUTH_COOKIE_SAMESITE
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 30  # Warenkorb bleibt 30 Tage erhalten
 CSRF_COOKIE_SECURE = AUTH_COOKIE_SECURE
 CSRF_COOKIE_SAMESITE = AUTH_COOKIE_SAMESITE
 

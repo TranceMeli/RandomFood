@@ -7,7 +7,7 @@ const shot = (page: Page, name: string) => page.screenshot({ path: `${OUT}/${nam
 
 test.use({ locale: 'en-GB' })
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('randomfood.locale', 'en'))
+  await page.addInitScript(() => document.cookie = 'rf_lang=en; Path=/')
 })
 
 async function addDishes(page: Page, count: number) {
@@ -63,7 +63,7 @@ test('Bestellung und Dashboard', async ({ page, browser }) => {
   await shot(page, 'order-tracking')
 
   const owner = await (await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'en-GB' })).newPage()
-  await owner.addInitScript(() => localStorage.setItem('randomfood.locale', 'en'))
+  await owner.addInitScript(() => document.cookie = 'rf_lang=en; Path=/')
   await owner.goto('/login')
   await owner.getByLabel(/^Username or email/).fill('demo-restaurant')
   await owner.getByLabel(/^Password/).fill('demo-pass-1234')
@@ -79,7 +79,7 @@ test('Bestellung und Dashboard', async ({ page, browser }) => {
 test('Mobil', async ({ browser }) => {
   const context = await browser.newContext({ ...devices_pixel(), deviceScaleFactor: 2, locale: 'en-GB' })
   const page = await context.newPage()
-  await page.addInitScript(() => localStorage.setItem('randomfood.locale', 'en'))
+  await page.addInitScript(() => document.cookie = 'rf_lang=en; Path=/')
   await page.goto('/menu-generator')
   await page.getByRole('button', { name: 'Generate menu' }).click()
   await expect(page.getByRole('heading', { name: 'Your menu' })).toBeVisible()

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { apiPost, login, placeOrder } from './api.ts'
+import { fillCartFromRestaurant } from './helpers.ts'
 
 const PASSWORD = 's3cret-Pass-123'
 const unique = () => `e2e-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
@@ -89,5 +90,20 @@ test.describe('Konto: Registrierung, Anmeldung und eigene Daten', () => {
     await expect(page.getByText(reference)).toHaveCount(0)
     await page.goto(`/orders/${reference}`)
     await expect(page.getByRole('heading', { name: 'Bestellung nicht gefunden' })).toBeVisible()
+  })
+})
+
+test.describe('Kein Browser-Speicher', () => {
+  test('Warenkorb überlebt das Neuladen, ohne dass localStorage genutzt wird', async ({ page }) => {
+    await fillCartFromRestaurant(page)
+    await page.goto('/cart')
+    await expect(page.getByRole('link', { name: 'Zur Kasse' })).toBeVisible()
+    await page.waitForTimeout(600) // Speichern in der Session ist gebündelt (300 ms)
+    await page.reload()
+    await expect(page.getByRole('link', { name: 'Zur Kasse' })).toBeVisible()
+    // Einzige Ausnahme: Vue Router merkt sich Scrollpositionen in sessionStorage (keine Nutzerdaten).
+    const keys = await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) }))
+    expect(keys.local).toEqual([])
+    expect(keys.session.filter((k) => k !== 'vue-router:scroll')).toEqual([])
   })
 })

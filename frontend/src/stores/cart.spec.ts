@@ -4,6 +4,7 @@ import { catalog } from '@/data/catalog'
 import { restaurants } from '@/data/mock'
 import type { CartLine } from '@/types'
 import { quoteCart } from '@/services/ordersApi'
+import { seedBrowserState } from '@/services/browserState'
 import { useCartStore } from './cart'
 
 vi.mock('@/services/ordersApi', () => ({ quoteCart: vi.fn() }))
@@ -24,7 +25,7 @@ const line = (overrides: Partial<CartLine> = {}): CartLine => ({
 
 describe('cart store', () => {
   beforeEach(() => {
-    localStorage.clear()
+    seedBrowserState({})
     vi.mocked(quoteCart).mockReset()
     setActivePinia(createPinia())
     // Der Katalog kommt zur Laufzeit aus der API; im Test füllen wir ihn mit den Mock-Restaurants.
@@ -128,8 +129,8 @@ describe('cart store', () => {
     expect(cart.canCheckout).toBe(false)
   })
 
-  it('stellt den Warenkorb aus dem localStorage wieder her und verwirft kaputte Einträge', () => {
-    localStorage.setItem('randomfood:cart', JSON.stringify([line(), { key: 'kaputt' }, 'x']))
+  it('stellt den Warenkorb aus der Server-Session wieder her und verwirft kaputte Einträge', () => {
+    seedBrowserState({ cart: [line(), { key: 'kaputt' }, 'x'] })
     setActivePinia(createPinia())
     expect(useCartStore().lines.map((l) => l.key)).toEqual(['bella-italia-pizza'])
   })
@@ -175,7 +176,7 @@ describe('cart store', () => {
   it('ergänzt Anmerkungen in älteren gespeicherten Warenkörben', () => {
     const { note: _note, ...old } = line()
     void _note
-    localStorage.setItem('randomfood:cart', JSON.stringify([old]))
+    seedBrowserState({ cart: [old] })
     setActivePinia(createPinia())
     expect(useCartStore().lines[0]?.note).toBe('')
   })

@@ -64,7 +64,7 @@ test.describe('Barrierefreiheit (axe)', () => {
   })
 
   test('englische Oberfläche hat keine Verstöße', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('randomfood.locale', 'en'))
+    await page.addInitScript(() => document.cookie = 'rf_lang=en; Path=/')
     await page.goto('/restaurants/bella-italia')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expectNoViolations(page)

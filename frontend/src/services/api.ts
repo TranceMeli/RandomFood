@@ -94,6 +94,15 @@ api.interceptors.response.use(
   },
 )
 
+/** Basis-URL der API (für `fetch` mit `keepalive`, das Axios nicht kann). */
+export const apiBaseUrl = baseURL
+
+/** Holt (falls nötig) das CSRF-Token vorab und gibt es zurück. */
+export const ensureCsrfToken = async (): Promise<string> => csrfToken ?? (await fetchCsrfToken())
+
+/** Das bereits geladene CSRF-Token, ohne Netzwerkzugriff (für Aufrufe beim Verlassen der Seite). */
+export const peekCsrfToken = (): string | null => csrfToken
+
 /** Für Tests: vergisst das gemerkte CSRF-Token. */
 export const resetCsrfToken = (): void => {
   csrfToken = null

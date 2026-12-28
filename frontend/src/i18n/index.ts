@@ -5,16 +5,13 @@ import { en } from './en'
 
 export type Locale = 'de' | 'en'
 
-const STORAGE_KEY = 'randomfood.locale'
+const COOKIE = 'rf_lang'
 
 function initialLocale(): Locale {
   if (import.meta.env.MODE === 'test') return 'de' // Unit-Tests prüfen die deutschen Texte
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored === 'de' || stored === 'en') return stored
-  } catch {
-    // Speicher gesperrt (z. B. privater Modus): Browsersprache nehmen.
-  }
+  // Die Sprache ist kein Geheimnis und steht in einem normalen Cookie (kein localStorage).
+  const stored = typeof document !== 'undefined' ? /(?:^|;\s*)rf_lang=(de|en)/.exec(document.cookie)?.[1] : undefined
+  if (stored === 'de' || stored === 'en') return stored
   return typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('de') ? 'de' : 'en'
 }
 
@@ -26,11 +23,7 @@ export const intlLocale = computed(() => (locale.value === 'de' ? 'de-DE' : 'en-
 export function setLocale(next: Locale): void {
   locale.value = next
   if (typeof document !== 'undefined') document.documentElement.lang = next
-  try {
-    localStorage.setItem(STORAGE_KEY, next)
-  } catch {
-    // Die Sprache gilt dann nur bis zum Neuladen.
-  }
+  if (typeof document !== 'undefined') document.cookie = `${COOKIE}=${next}; Max-Age=31536000; Path=/; SameSite=Lax`
 }
 
 /**
