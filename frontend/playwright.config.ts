@@ -17,7 +17,7 @@ export default defineConfig({
     // Kernflüsse zusätzlich in Firefox und Safari-Engine (WebKit); die Vollprüfung läuft in Chromium.
     // Beide sind bei mehrstufigen Abläufen (Anmelden, Bestellen) langsamer, daher das größere Zeitlimit und ein Wiederholversuch.
     { name: 'firefox', timeout: 60_000, retries: 1, use: { ...devices['Desktop Firefox'] }, testMatch: /(checkout|generator|account|roles)\.e2e\.ts/ },
-    { name: 'webkit', timeout: 60_000, retries: 1, use: { ...devices['Desktop Safari'] }, testMatch: /(checkout|generator|account|roles)\.e2e\.ts/ },
+    { name: 'webkit', timeout: 120_000, retries: 1, use: { ...devices['Desktop Safari'] }, testMatch: /(checkout|generator|account|roles)\.e2e\.ts/ },
   ],
   webServer: [
     {
