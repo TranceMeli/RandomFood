@@ -70,3 +70,18 @@ def test_restaurants_are_read_only_for_everyone(api, auth, seeded):
 def test_list_uses_constant_number_of_queries(api, seeded, django_assert_max_num_queries):
     with django_assert_max_num_queries(6):
         api.get("/api/v1/restaurants/")
+
+
+def test_restaurants_expose_coordinates_for_the_map(api, seeded):
+    rows = api.get("/api/v1/restaurants/").json()
+    rows = rows["results"] if isinstance(rows, dict) else rows
+    assert rows and all(isinstance(r["latitude"], float) and isinstance(r["longitude"], float) for r in rows)
+    assert all(52.3 < r["latitude"] < 52.7 and 13.1 < r["longitude"] < 13.7 for r in rows)  # Berlin
+
+
+def test_restaurant_without_coordinates_is_still_listed(api, seeded):
+    Restaurant.objects.filter(slug="bella-italia").update(latitude=None, longitude=None)
+    rows = api.get("/api/v1/restaurants/").json()
+    rows = rows["results"] if isinstance(rows, dict) else rows
+    bella = next(r for r in rows if r["id"] == "bella-italia")
+    assert bella["latitude"] is None and bella["longitude"] is None

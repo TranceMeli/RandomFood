@@ -4,6 +4,7 @@ import { translateServerMessage } from '@/i18n/serverMessages'
 import { Check, CircleAlert } from '@lucide/vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
+import PriceBreakdown from '@/components/cart/PriceBreakdown.vue'
 import AlertMessage from '@/components/common/AlertMessage.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
@@ -323,12 +324,7 @@ const scheduledLabel = computed(() =>
           </section>
 
           <div class="space-y-3 rounded-2xl border border-border bg-surface p-5 shadow-card">
-            <dl class="space-y-1.5 text-sm">
-              <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Zwischensumme') }}</dt><dd>{{ formatPrice(cart.pricing.subtotal) }}</dd></div>
-              <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Lieferkosten') }}</dt><dd>{{ cart.pricing.deliveryFee === 0 ? $t('Gratis') : formatPrice(cart.pricing.deliveryFee) }}</dd></div>
-              <div v-if="cart.pricing.tip > 0" class="flex justify-between"><dt class="text-text-secondary">{{ $t('Trinkgeld') }}</dt><dd>{{ formatPrice(cart.pricing.tip) }}</dd></div>
-              <div class="flex justify-between border-t border-divider pt-2 text-xl font-bold text-secondary"><dt>{{ $t('Gesamt') }}</dt><dd data-testid="checkout-total">{{ formatPrice(cart.pricing.total) }}</dd></div>
-            </dl>
+            <PriceBreakdown :pricing="cart.pricing" large total-test-id="checkout-total" />
             <AlertMessage v-if="cart.pricing.missingForMinOrder > 0" variant="warning">{{ $t('Mindestbestellwert noch nicht erreicht (es fehlen {missingForMinOrder}).', { missingForMinOrder: formatPrice(cart.pricing.missingForMinOrder) }) }}</AlertMessage>
             <AlertMessage v-if="cart.unavailableKeys.size" variant="danger">{{ $t('Einige Artikel sind nicht mehr verfügbar. Bitte entferne sie im Warenkorb.') }}</AlertMessage>
             <AlertMessage v-if="cart.quoteError" variant="danger">{{ cart.quoteError }}</AlertMessage>
@@ -355,13 +351,7 @@ const scheduledLabel = computed(() =>
             <span class="shrink-0">{{ formatPrice(l.unitPrice * l.quantity) }}</span>
           </li>
         </ul>
-        <dl class="mt-3 space-y-1.5 border-t border-divider pt-3 text-sm">
-          <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Zwischensumme') }}</dt><dd>{{ formatPrice(cart.pricing.subtotal) }}</dd></div>
-          <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Lieferkosten') }}</dt><dd>{{ cart.pricing.deliveryFee === 0 ? $t('Gratis') : formatPrice(cart.pricing.deliveryFee) }}</dd></div>
-          <div v-if="cart.pricing.tip > 0" class="flex justify-between"><dt class="text-text-secondary">{{ $t('Trinkgeld') }}</dt><dd>{{ formatPrice(cart.pricing.tip) }}</dd></div>
-          <div class="flex justify-between pt-1 text-base font-bold text-secondary"><dt>{{ $t('Gesamt') }}</dt><dd>{{ formatPrice(cart.pricing.total) }}</dd></div>
-        </dl>
-        <p class="mt-2 text-xs text-text-secondary">{{ $t('Endgültige Preise berechnet der Server beim Bestellen.') }}</p>
+        <PriceBreakdown class="mt-3 border-t border-divider pt-3" :pricing="cart.pricing" />
       </aside>
     </div>
   </div>

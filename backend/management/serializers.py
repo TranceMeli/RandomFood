@@ -191,6 +191,8 @@ class ManagedRestaurantSerializer(serializers.ModelSerializer):
             "description",
             "address",
             "phone",
+            "latitude",
+            "longitude",
             "cuisines",
             "owner",
             "owner_name",

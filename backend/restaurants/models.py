@@ -16,6 +16,9 @@ class Restaurant(models.Model):
     description = models.TextField(blank=True)
     address = models.CharField(max_length=200, blank=True)
     phone = models.CharField(max_length=30, blank=True)
+    # Für die Kartenansicht; leer = Restaurant erscheint nur in der Liste.
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     cuisines = models.ManyToManyField("catalog.Cuisine", through="RestaurantCuisine", related_name="restaurants")
 
     # Gepflegte Werte: Es gibt kein Review-Modell, aus dem sie sich berechnen ließen.

@@ -1,4 +1,4 @@
-import type { CartLine, CartLineComponent, DeliveryDetails, Order, OrderStatus, PaymentMethod, PaymentStatus } from '@/types'
+import type { CartLine, CartLineComponent, DeliveryDetails, IssueReason, IssueStatus, Order, OrderStatus, PaymentMethod, PaymentStatus } from '@/types'
 import { cartLinesToApi } from '@/utils/cart'
 import { api } from './api'
 
@@ -105,6 +105,19 @@ interface ApiOrder {
   payment: { method: PaymentMethod; status: PaymentStatus; amount: string }
   history: { status: OrderStatus; created_at: string }[]
   allowed_next: OrderStatus[]
+  issue: {
+    reason: IssueReason
+    items: number[]
+    message: string
+    status: IssueStatus
+    refund_amount: string
+    suggested_refund: string
+    resolution_note: string
+    created_at: string
+    resolved_at: string | null
+  } | null
+  can_report_issue: boolean
+  can_resolve_issue: boolean
 }
 
 export const toOrder = (o: ApiOrder): Order => ({
@@ -153,6 +166,19 @@ export const toOrder = (o: ApiOrder): Order => ({
   payment: { method: o.payment.method, status: o.payment.status, amount: Number(o.payment.amount) },
   history: o.history.map((h) => ({ status: h.status, createdAt: h.created_at })),
   allowedNext: o.allowed_next,
+  issue: o.issue && {
+    reason: o.issue.reason,
+    items: o.issue.items,
+    message: o.issue.message,
+    status: o.issue.status,
+    refundAmount: Number(o.issue.refund_amount),
+    suggestedRefund: Number(o.issue.suggested_refund),
+    resolutionNote: o.issue.resolution_note,
+    createdAt: o.issue.created_at,
+    resolvedAt: o.issue.resolved_at,
+  },
+  canReportIssue: o.can_report_issue,
+  canResolveIssue: o.can_resolve_issue,
 })
 
 export async function createOrder(lines: CartLine[], details: DeliveryDetails, idempotencyKey: string): Promise<Order> {
@@ -183,6 +209,29 @@ export async function fetchOrder(reference: string, token?: string | null): Prom
 
 export async function setOrderStatus(reference: string, status: OrderStatus, token?: string | null): Promise<Order> {
   const { data } = await api.post<ApiOrder>(`/orders/${encodeURIComponent(reference)}/status/`, { status }, { params: token ? { token } : {} })
+  return toOrder(data)
+}
+
+/** Meldet ein Problem mit einer gelieferten Bestellung (Besitzer oder Gast mit Schlüssel). */
+export async function reportIssue(
+  reference: string,
+  report: { reason: IssueReason; items: number[]; message: string },
+  token?: string | null,
+): Promise<Order> {
+  const { data } = await api.post<ApiOrder>(`/orders/${encodeURIComponent(reference)}/issue/`, report, { params: token ? { token } : {} })
+  return toOrder(data)
+}
+
+/** Restaurant oder Administrator entscheidet über die Meldung. Ohne Betrag gilt der Vorschlag des Servers. */
+export async function resolveIssue(
+  reference: string,
+  decision: { decision: 'approve' | 'reject'; refundAmount?: number | null; note: string },
+): Promise<Order> {
+  const { data } = await api.post<ApiOrder>(`/orders/${encodeURIComponent(reference)}/issue/resolve/`, {
+    decision: decision.decision,
+    refund_amount: decision.refundAmount == null ? null : decision.refundAmount.toFixed(2),
+    note: decision.note,
+  })
   return toOrder(data)
 }
 

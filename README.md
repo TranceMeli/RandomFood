@@ -10,7 +10,8 @@ RandomFood is a food delivery web app with a menu generator: you pick a cuisine,
 
 - **Menu generator:** 2 to 4 courses by cuisine, vegetarian/vegan, budget per person, and excluded allergens or dishes. You can lock or swap single courses. If nothing fits the budget, the app explains why and suggests changes instead of inventing something.
 - **Ordering with or without an account:** guest checkout, requested delivery time, tip, options and notes per dish, cancellation, "Order again". The server calculates all prices.
-- **Restaurants:** search with suggestions, filter by cuisine, opening status, and a menu with its own search.
+- **Restaurants:** search with suggestions, filter by cuisine, opening status or your favorite dishes, a list or schematic map view, and a menu with its own search.
+- **Clear prices and help:** every cost is itemized (no service fee), and delivered orders have a "report a problem" flow with refunds decided by the restaurant.
 - **Three roles:** customers, restaurants (orders, menu, opening hours) and administrators (users, restaurants, cuisines).
 - **German and English:** language switch in the page footer. Dishes and restaurant names are sample data and stay German.
 - **Built to be accessible:** contrasts meet WCAG 2.2 AA (enforced by a test), keyboard operation, skip link, focus handling in dialogs.
@@ -93,6 +94,14 @@ npm run dev
 ```
 
 The app is then available at <http://localhost:5173> and the API documentation (Swagger) at <http://localhost:8000/api/docs/>.
+
+Or start both with one command. It picks free ports on its own, so it never collides with other local apps, and opens the browser:
+
+```powershell
+backend\.venv\Scripts\python scripts\start_app.py
+```
+
+On Windows, `scripts\make_desktop_icon.py` creates an `RF` shortcut on the desktop that runs this launcher.
 
 You can sign in with these demo accounts:
 

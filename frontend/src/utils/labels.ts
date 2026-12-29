@@ -1,4 +1,4 @@
-import type { AllergenId, CourseType, DietFilter, DishDiet, OrderStatus, PaymentMethod } from '@/types'
+import type { AllergenId, CourseType, DietFilter, DishDiet, IssueReason, IssueStatus, OrderStatus, PaymentMethod } from '@/types'
 
 export const COURSE_LABELS: Record<CourseType, string> = {
   starter: 'Vorspeise',
@@ -46,6 +46,20 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   on_the_way: 'Unterwegs',
   delivered: 'Zugestellt',
   cancelled: 'Storniert',
+}
+
+export const ISSUE_REASON_LABELS: Record<IssueReason, string> = {
+  missing_item: 'Artikel fehlt',
+  wrong_item: 'Falsch geliefert',
+  late: 'Zu spät',
+  quality: 'Kalt oder mangelhaft',
+  other: 'Sonstiges',
+}
+
+export const ISSUE_STATUS_LABELS: Record<IssueStatus, string> = {
+  open: 'In Prüfung',
+  approved: 'Erstattet',
+  rejected: 'Abgelehnt',
 }
 
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {

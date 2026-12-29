@@ -180,6 +180,9 @@ watch([status, () => props.scope, () => props.restaurant], () => {
               <Clock class="size-3.5" aria-hidden="true" />
               {{ waitingMinutes(o) < 1 ? $t('gerade eingegangen') : $t('wartet seit {n} Min.', { n: waitingMinutes(o) }) }}
             </p>
+            <p v-if="o.issue?.status === 'open'" class="mt-1 rounded-full bg-danger/10 px-2.5 py-0.5 text-xs font-semibold text-danger" data-testid="order-row-issue">
+              {{ manage ? $t('Problem gemeldet: Antwort offen') : $t('Problem gemeldet') }}
+            </p>
             <p class="mt-1 font-bold">{{ formatPrice(o.total) }}</p>
           </div>
         </div>

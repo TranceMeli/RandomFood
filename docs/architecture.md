@@ -59,6 +59,9 @@ Sign-in uses JWTs, but the browser never handles them: the backend sets them as 
 - **Duplicate orders:** every checkout attempt has an `idempotency_key`; a double click or retry returns the same order.
 - **Status flow:** see the [API overview](api.md#status-changes). Every change is logged as an `OrderStatusEvent`. The frontend polls the status every 15 seconds, without WebSockets.
 
+- **Problems and refunds:** after delivery the customer (or the guest with the link) can report one problem per order for 7 days (`IssueReport`, rules in `orders/services/issues.py`). The restaurant of the order or an admin approves a refund, at most the order value and by default the sum of the reported items, or rejects it with a reason. Nobody decides on their own report. Money is only booked (payment status `refunded` for a full refund) because the payment provider is simulated.
+- **Price transparency:** the cart, mini cart and checkout share `PriceBreakdown.vue`: every position is listed, "service fee: none" is explicit, and the total shown is the amount that is paid (the server prices the order from the same rules).
+
 ### Guest checkout
 
 Ordering works without an account. Every order has a secret `access_token` (24 random characters, compared with `hmac.compare_digest`). Whoever knows it (`/orders/RF-…?token=…`) can see and cancel exactly that order while it is pending.
@@ -97,6 +100,10 @@ Access is controlled through querysets (`management/permissions.py`, `owned_rest
 - Restaurants with orders and cuisines assigned to restaurants cannot be deleted (409); restaurants are deactivated instead.
 - Router guards in the frontend (`/account/*`, `/restaurant`, `/admin/*`) only save an empty page. The actual protection lives in the backend.
 
+## Map
+
+Restaurants have optional `latitude`/`longitude`. The restaurant list can switch to a **schematic map** (`RestaurantMap.vue`, `?view=map`): pins keep their distances (`utils/mapProjection.ts`), but there are no streets and no map tiles, so no third-party server learns where a user looks. Every pin is a link and has an accessible name; restaurants without coordinates stay in the list below the map.
+
 ## Frontend
 
 - **Structure:** `views/` (pages), `components/` (by area), `stores/` (Pinia: auth, cart, generator, favorites, orders, delivery address), `services/` (API calls), `utils/` (pure functions).
@@ -121,4 +128,4 @@ The UI is available in German and English without an additional library (`fronte
 
 ## Deliberately not implemented
 
-Vouchers, service fees, reviews (`Review`), live map with driver, push notifications, delivery zones, Apple Pay and Google Pay, and a dark mode. A dark mode should later get its own palette rather than being produced by inverting colors.
+Vouchers, service fees (the app promises there are none), reviews (`Review`), live map with driver (the map shows restaurant locations only), push notifications, delivery zones, Apple Pay and Google Pay, and a dark mode. A dark mode should later get its own palette rather than being produced by inverting colors.

@@ -3,6 +3,7 @@ import { ShoppingBag, Trash2 } from '@lucide/vue'
 import { onMounted } from 'vue'
 import AppButton from '@/components/common/AppButton.vue'
 import MinOrderProgress from '@/components/cart/MinOrderProgress.vue'
+import PriceBreakdown from '@/components/cart/PriceBreakdown.vue'
 import QuantityStepper from '@/components/common/QuantityStepper.vue'
 import { useCartStore } from '@/stores/cart'
 import { formatPrice } from '@/utils/format'
@@ -42,11 +43,7 @@ onMounted(() => cart.refreshQuote())
           </div>
         </li>
       </ul>
-      <dl class="mt-2 space-y-1 border-t border-divider pt-3 text-sm">
-        <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Zwischensumme') }}</dt><dd>{{ formatPrice(cart.pricing.subtotal) }}</dd></div>
-        <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Lieferkosten') }}</dt><dd>{{ cart.pricing.deliveryFee === 0 ? $t('Gratis') : formatPrice(cart.pricing.deliveryFee) }}</dd></div>
-        <div class="flex justify-between text-base font-bold text-secondary"><dt>{{ $t('Gesamt') }}</dt><dd>{{ formatPrice(cart.pricing.total) }}</dd></div>
-      </dl>
+      <PriceBreakdown class="mt-2 border-t border-divider pt-3" :pricing="cart.pricing" />
       <MinOrderProgress class="mt-3" :min-order="cart.restaurant?.minOrder ?? 0" :subtotal="cart.pricing.subtotal" :missing="cart.pricing.missingForMinOrder" />
       <AppButton v-if="cart.pricing.missingForMinOrder > 0" size="lg" class="mt-3 w-full" disabled>
         {{ $t('Noch {missing} bis zur Kasse', { missing: formatPrice(cart.pricing.missingForMinOrder) }) }}

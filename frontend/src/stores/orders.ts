@@ -36,6 +36,18 @@ export const useOrdersStore = defineStore('orders', () => {
     return order
   }
 
+  async function reportIssue(reference: string, report: Parameters<typeof ordersApi.reportIssue>[1], token?: string | null): Promise<Order> {
+    const order = await ordersApi.reportIssue(reference, report, tokenFor(reference, token))
+    current.value = order
+    return order
+  }
+
+  async function resolveIssue(reference: string, decision: Parameters<typeof ordersApi.resolveIssue>[1]): Promise<Order> {
+    const order = await ordersApi.resolveIssue(reference, decision)
+    current.value = order
+    return order
+  }
+
   /** Gast-Bestellung dem angemeldeten Konto zuordnen; der Gast-Schlüssel wird danach nicht mehr gebraucht. */
   async function claim(reference: string, token?: string | null): Promise<Order> {
     const key = tokenFor(reference, token)
@@ -46,5 +58,5 @@ export const useOrdersStore = defineStore('orders', () => {
     return order
   }
 
-  return { current, placeOrder, load, changeStatus, claim }
+  return { current, placeOrder, load, changeStatus, claim, reportIssue, resolveIssue }
 })

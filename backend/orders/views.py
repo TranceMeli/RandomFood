@@ -1,7 +1,7 @@
 import hmac
 
 from django.db import IntegrityError, transaction
-from django.db.models import Q
+from django.db.models import Prefetch, Q
 from django.http import Http404
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, permissions, serializers, status, viewsets
@@ -12,14 +12,17 @@ from rest_framework.views import APIView
 
 from accounts.models import UserRole
 
-from .models import Order, OrderItem, OrderStatus, OrderStatusEvent, Payment
+from .models import IssueReport, Order, OrderItem, OrderStatus, OrderStatusEvent, Payment
 from .serializers import (
+    IssueCreateSerializer,
+    IssueResolveSerializer,
     OrderCreateSerializer,
     OrderSerializer,
     QuoteRequestSerializer,
     StatusChangeSerializer,
     quote_payload,
 )
+from .services.issues import IssueError, create_issue, is_reporter, resolve_issue
 from .services.payments import PaymentFailed, get_gateway
 from .services.pricing import PricingError, UnavailableError, price_cart
 from .services.status import TRANSITIONS, TransitionNotAllowed, allowed_transitions, change_status
@@ -73,7 +76,9 @@ class OrderViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.Crea
         return [permissions.AllowAny()]  # create (auch Gäste); retrieve/status prüft get_object
 
     def _base_queryset(self):
-        return Order.objects.select_related("restaurant", "payment").prefetch_related("items", "events")
+        return Order.objects.select_related("restaurant", "payment", "issue").prefetch_related(
+            "items", "events", Prefetch("issue__items", queryset=OrderItem.objects.all())
+        )
 
     def get_queryset(self):
         user = self.request.user
@@ -227,6 +232,49 @@ class OrderViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.Crea
         try:
             change_status(order, target, request.user, guest=guest)
         except TransitionNotAllowed as e:  # pragma: no cover (oben bereits geprüft)
+            return Response({"detail": str(e)}, status=status.HTTP_409_CONFLICT)
+        order = self._base_queryset().get(pk=order.pk)
+        return Response(OrderSerializer(order, context=self.get_serializer_context()).data)
+
+    @extend_schema(request=IssueCreateSerializer, responses={201: OrderSerializer})
+    @action(detail=True, methods=["post"], url_path="issue")
+    def report_issue(self, request, reference=None):
+        """Meldet ein Problem mit der gelieferten Bestellung (Besitzer oder Gast mit Schlüssel)."""
+        order = self.get_object()
+        if not is_reporter(request.user, order, guest=bool(getattr(self, "guest_access", False))):
+            return Response({"detail": "Nur wer bestellt hat, kann ein Problem melden."}, status=status.HTTP_403_FORBIDDEN)
+        serializer = IssueCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+        try:
+            create_issue(order, reason=data["reason"], item_ids=data["items"], message=data["message"])
+        except IssueError as e:
+            return Response({"detail": str(e)}, status=status.HTTP_409_CONFLICT)
+        order = self._base_queryset().get(pk=order.pk)
+        return Response(OrderSerializer(order, context=self.get_serializer_context()).data, status=status.HTTP_201_CREATED)
+
+    @extend_schema(request=IssueResolveSerializer, responses={200: OrderSerializer})
+    @action(detail=True, methods=["post"], url_path="issue/resolve")
+    def resolve_issue(self, request, reference=None):
+        """Restaurant oder Administrator entscheidet über die Meldung (Erstattung oder Ablehnung)."""
+        order = self.get_object()
+        issue = getattr(order, "issue", None)
+        if issue is None:
+            raise Http404
+        serializer = IssueResolveSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+        try:
+            resolve_issue(
+                issue,
+                request.user,
+                approve=data["decision"] == "approve",
+                refund_amount=data.get("refund_amount"),
+                note=data["note"],
+            )
+        except PermissionError:
+            return Response({"detail": "Dazu hast du keine Berechtigung."}, status=status.HTTP_403_FORBIDDEN)
+        except IssueError as e:
             return Response({"detail": str(e)}, status=status.HTTP_409_CONFLICT)
         order = self._base_queryset().get(pk=order.pk)
         return Response(OrderSerializer(order, context=self.get_serializer_context()).data)

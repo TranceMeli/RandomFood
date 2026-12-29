@@ -9,6 +9,7 @@ import { useCartStore } from '@/stores/cart'
 import { formatPrice } from '@/utils/format'
 import { COURSE_LABELS } from '@/utils/labels'
 import MinOrderProgress from '@/components/cart/MinOrderProgress.vue'
+import PriceBreakdown from '@/components/cart/PriceBreakdown.vue'
 import AlertMessage from '@/components/common/AlertMessage.vue'
 
 const cart = useCartStore()
@@ -64,16 +65,12 @@ onMounted(() => cart.refreshQuote())
 
     <aside class="rounded-2xl border border-border bg-surface p-5 shadow-card lg:sticky lg:top-24">
       <h2 class="font-bold text-secondary">{{ $t('Zusammenfassung') }}</h2>
-      <dl class="mt-3 space-y-1.5 text-sm">
-        <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Zwischensumme') }}</dt><dd>{{ formatPrice(cart.pricing.subtotal) }}</dd></div>
-        <div class="flex justify-between"><dt class="text-text-secondary">{{ $t('Lieferkosten') }}</dt><dd>{{ cart.pricing.deliveryFee === 0 ? $t('Gratis') : formatPrice(cart.pricing.deliveryFee) }}</dd></div>
-        <div class="flex justify-between border-t border-divider pt-2 text-base font-bold text-secondary"><dt>{{ $t('Gesamt') }}</dt><dd>{{ formatPrice(cart.pricing.total) }}</dd></div>
-      </dl>
+      <PriceBreakdown class="mt-3" :pricing="cart.pricing" />
       <MinOrderProgress class="mt-3" :min-order="cart.restaurant?.minOrder ?? 0" :subtotal="cart.pricing.subtotal" :missing="cart.pricing.missingForMinOrder" />
       <AlertMessage v-if="cart.quoteError" variant="danger" class="mt-3">
         {{ cart.quoteError }} <button type="button" class="font-semibold underline" @click="cart.clear()">{{ $t('Warenkorb leeren') }}</button>
       </AlertMessage>
-      <AppButton v-if="cart.canCheckout" to="/checkout" size="lg" class="mt-4 w-full">{{ $t('Zur Kasse') }}</AppButton>
+      <AppButton v-if="cart.canCheckout" to="/checkout" size="lg" class="mt-4 w-full">{{ $t('Zur Kasse') }} · {{ formatPrice(cart.pricing.total) }}</AppButton>
       <AppButton v-else size="lg" class="mt-4 w-full" disabled>{{ $t('Zur Kasse') }}</AppButton>
     </aside>
   </div>

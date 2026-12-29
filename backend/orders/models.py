@@ -121,6 +121,43 @@ class OrderStatusEvent(models.Model):
         ordering = ["created_at", "id"]
 
 
+class IssueReason(models.TextChoices):
+    MISSING_ITEM = "missing_item", "Artikel fehlt"
+    WRONG_ITEM = "wrong_item", "Falsch geliefert"
+    LATE = "late", "Zu spät"
+    QUALITY = "quality", "Kalt oder mangelhaft"
+    OTHER = "other", "Sonstiges"
+
+
+class IssueStatus(models.TextChoices):
+    OPEN = "open", "Offen"
+    APPROVED = "approved", "Erstattet"
+    REJECTED = "rejected", "Abgelehnt"
+
+
+class IssueReport(models.Model):
+    """Meldung eines Problems mit einer gelieferten Bestellung; höchstens eine je Bestellung."""
+
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="issue")
+    reason = models.CharField(max_length=20, choices=IssueReason.choices)
+    items = models.ManyToManyField(OrderItem, blank=True, related_name="+")
+    message = models.CharField(max_length=500, blank=True)
+    status = models.CharField(max_length=10, choices=IssueStatus.choices, default=IssueStatus.OPEN)
+    refund_amount = models.DecimalField(max_digits=9, decimal_places=2, default=0)
+    resolution_note = models.CharField(max_length=300, blank=True)
+    resolved_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    resolved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(refund_amount__gte=0), name="issue_refund_non_negative"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.order.reference}: {self.get_reason_display()}"
+
+
 class Payment(models.Model):
     order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="payment")
     method = models.CharField(max_length=10, choices=PaymentMethod.choices)

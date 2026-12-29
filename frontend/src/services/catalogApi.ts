@@ -15,6 +15,8 @@ interface ApiRestaurant {
   description: string
   address: string
   phone: string
+  latitude: number | null
+  longitude: number | null
   status: { is_open: boolean | null; open_until: string | null; next_open: string | null }
   cuisine_ids: string[]
   rating: number
@@ -58,6 +60,8 @@ export const toRestaurant = (r: ApiRestaurant): Restaurant => ({
   description: r.description,
   address: r.address,
   phone: r.phone,
+  latitude: r.latitude,
+  longitude: r.longitude,
   status: { isOpen: r.status.is_open, openUntil: r.status.open_until, nextOpen: r.status.next_open },
   cuisineIds: r.cuisine_ids,
   rating: r.rating,

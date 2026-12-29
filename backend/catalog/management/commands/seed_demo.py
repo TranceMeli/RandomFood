@@ -85,6 +85,8 @@ class Command(BaseCommand):
                     "description": r["description"],
                     "address": r["address"],
                     "phone": r.get("phone", ""),
+                    "latitude": r.get("latitude"),
+                    "longitude": r.get("longitude"),
                     "rating": Decimal(str(r["rating"])),
                     "review_count": r["reviewCount"],
                     "delivery_fee": Decimal(str(r["deliveryFee"])),

@@ -1,9 +1,21 @@
 from datetime import datetime, timedelta
 from decimal import Decimal
 
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from .models import Order, OrderItem, OrderStatus, OrderStatusEvent, Payment, PaymentMethod
+from .models import (
+    IssueReason,
+    IssueReport,
+    IssueStatus,
+    Order,
+    OrderItem,
+    OrderStatus,
+    OrderStatusEvent,
+    Payment,
+    PaymentMethod,
+)
+from .services.issues import can_report, can_resolve, is_reporter, suggested_refund
 from .services.pricing import PricedCart
 from .services.status import allowed_transitions
 
@@ -71,6 +83,18 @@ class OrderCreateSerializer(serializers.Serializer):
     idempotency_key = serializers.UUIDField(required=False, allow_null=True, default=None)
 
 
+class IssueCreateSerializer(serializers.Serializer):
+    reason = serializers.ChoiceField(choices=IssueReason.choices)
+    items = serializers.ListField(child=serializers.IntegerField(min_value=1), max_length=20, required=False, default=list)
+    message = serializers.CharField(max_length=500, required=False, allow_blank=True, default="")
+
+
+class IssueResolveSerializer(serializers.Serializer):
+    decision = serializers.ChoiceField(choices=["approve", "reject"])
+    refund_amount = serializers.DecimalField(max_digits=9, decimal_places=2, min_value=0, required=False, allow_null=True)
+    note = serializers.CharField(max_length=300, required=False, allow_blank=True, default="")
+
+
 class StatusChangeSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=OrderStatus.choices)
 
@@ -127,6 +151,35 @@ class StatusEventSerializer(serializers.ModelSerializer):
         fields = ["status", "created_at"]
 
 
+class IssueSerializer(serializers.ModelSerializer):
+    reason_label = serializers.CharField(source="get_reason_display", read_only=True)
+    status_label = serializers.CharField(source="get_status_display", read_only=True)
+    items = serializers.SerializerMethodField()
+    suggested_refund = serializers.SerializerMethodField()
+
+    class Meta:
+        model = IssueReport
+        fields = [
+            "reason",
+            "reason_label",
+            "items",
+            "message",
+            "status",
+            "status_label",
+            "refund_amount",
+            "suggested_refund",
+            "resolution_note",
+            "created_at",
+            "resolved_at",
+        ]
+
+    def get_items(self, obj: IssueReport) -> list[int]:
+        return sorted(i.pk for i in obj.items.all())
+
+    def get_suggested_refund(self, obj: IssueReport) -> str:
+        return f"{suggested_refund(obj):.2f}"  # String wie alle Beträge der API
+
+
 class OrderSerializer(serializers.ModelSerializer):
     id = serializers.CharField(source="reference", read_only=True)
     status_label = serializers.CharField(source="get_status_display", read_only=True)
@@ -140,6 +193,9 @@ class OrderSerializer(serializers.ModelSerializer):
     estimated_arrival = serializers.SerializerMethodField()
     guest = serializers.SerializerMethodField()
     access_token = serializers.SerializerMethodField()
+    issue = serializers.SerializerMethodField()
+    can_report_issue = serializers.SerializerMethodField()
+    can_resolve_issue = serializers.SerializerMethodField()
 
     class Meta:
         model = Order
@@ -164,7 +220,25 @@ class OrderSerializer(serializers.ModelSerializer):
             "allowed_next",
             "guest",
             "access_token",
+            "issue",
+            "can_report_issue",
+            "can_resolve_issue",
         ]
+
+    @extend_schema_field(IssueSerializer(allow_null=True))
+    def get_issue(self, obj: Order) -> dict | None:
+        issue = getattr(obj, "issue", None)
+        return IssueSerializer(issue).data if issue else None
+
+    def get_can_report_issue(self, obj: Order) -> bool:
+        request = self.context.get("request")
+        user = request.user if request else None
+        return is_reporter(user, obj, guest=bool(self.context.get("guest_access"))) and can_report(obj)
+
+    def get_can_resolve_issue(self, obj: Order) -> bool:
+        request = self.context.get("request")
+        issue = getattr(obj, "issue", None)
+        return bool(request and issue and issue.status == IssueStatus.OPEN and can_resolve(request.user, obj))
 
     def get_delivery(self, obj: Order) -> dict:
         return {

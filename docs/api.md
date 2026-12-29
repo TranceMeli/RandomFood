@@ -11,7 +11,7 @@ Monetary amounts in responses are strings with two decimal places (`"10.90"`), s
 | Endpoint | Access | Purpose |
 |---|---|---|
 | `GET cuisines/`, `allergens/` | public | Reference data |
-| `GET restaurants/`, `restaurants/{slug}/` | public | Filters `cuisine`, `q` (name, cuisine, dish), `ordering=rating\|eta\|fee`; includes `status` (opening status) and `phone` |
+| `GET restaurants/`, `restaurants/{slug}/` | public | Filters `cuisine`, `q` (name, cuisine, dish), `ordering=rating\|eta\|fee`; includes `status` (opening status), `phone` and `latitude`/`longitude` (for the map, `null` if unknown) |
 | `GET menu-items/` | public | Filters `restaurant`, `course`, `diet`, `available`, `popular`; includes `option_groups` |
 
 ## Account
@@ -49,6 +49,8 @@ The generator endpoints are limited to 120 requests per minute.
 | `GET orders/` | signed in | Own orders; restaurant users additionally those of their restaurants, admins all. Filters `scope=mine\|restaurant`, `status`, `restaurant` never widen the allowed set |
 | `GET orders/{nr}/` | signed in or `?token=` | One order. Guests open exactly theirs with the token |
 | `POST orders/{nr}/status/` | signed in or `?token=` | Status change by role (see below) |
+| `POST orders/{nr}/issue/` | the customer, or a guest with `?token=` | Reports a problem with a **delivered** order (`reason`, optional `items` and `message`). Once per order and within 7 days; 409 otherwise, 403 for anyone but the customer |
+| `POST orders/{nr}/issue/resolve/` | restaurant of the order, admin | Decides on the report: `decision` `approve` (refund, defaults to the reported items, never above the order value) or `reject` (with `note`). The customer cannot decide on their own report |
 | `POST orders/{nr}/claim/?token=` | signed in | Assigns a guest order to the own account |
 
 A cart line never contains a price:

@@ -7,6 +7,7 @@ import AlertMessage from '@/components/common/AlertMessage.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingBlock from '@/components/common/LoadingBlock.vue'
+import OrderIssuePanel from '@/components/orders/OrderIssuePanel.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import { useConfirm } from '@/composables/useConfirm'
 import { useReorder } from '@/composables/useReorder'
@@ -218,6 +219,8 @@ watch(reference, refresh)
         <AppButton variant="secondary" size="sm" @click="reorder(order)"><RotateCw class="size-4" aria-hidden="true" /> {{ $t('Nochmal bestellen') }}</AppButton>
       </div>
     </section>
+
+    <OrderIssuePanel :order="order" :token="token" @updated="order = $event" />
 
     <section v-if="order.guest" class="space-y-3 rounded-2xl border border-border bg-surface p-5 shadow-card" aria-labelledby="guest-heading">
       <h2 id="guest-heading" class="font-bold text-secondary">{{ $t('Du hast als Gast bestellt') }}</h2>

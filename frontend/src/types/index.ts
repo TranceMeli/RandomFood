@@ -72,6 +72,9 @@ export interface Restaurant {
   cuisineIds: string[]
   address: string
   phone: string
+  /** Standort für die Kartenansicht; `null` = nur in der Liste. */
+  latitude: number | null
+  longitude: number | null
   status: OpeningStatus
   rating: number
   reviewCount: number
@@ -179,6 +182,27 @@ export interface Order {
   history: { status: OrderStatus; createdAt: string }[]
   /** Statuswechsel, die der angemeldete Benutzer durchführen darf. */
   allowedNext: OrderStatus[]
+  /** Gemeldetes Problem (Erstattung), falls vorhanden. */
+  issue: OrderIssue | null
+  canReportIssue: boolean
+  canResolveIssue: boolean
+}
+
+export type IssueReason = 'missing_item' | 'wrong_item' | 'late' | 'quality' | 'other'
+export type IssueStatus = 'open' | 'approved' | 'rejected'
+
+export interface OrderIssue {
+  reason: IssueReason
+  /** IDs der gemeldeten Positionen (`OrderItem.id`). */
+  items: number[]
+  message: string
+  status: IssueStatus
+  refundAmount: number
+  /** Vorschlag: Summe der gemeldeten Positionen. */
+  suggestedRefund: number
+  resolutionNote: string
+  createdAt: string
+  resolvedAt: string | null
 }
 
 export interface Catalog {

@@ -10,6 +10,8 @@ class RestaurantSerializer(serializers.ModelSerializer):
     hours = serializers.SerializerMethodField()
     status = serializers.SerializerMethodField()
     rating = serializers.FloatField(read_only=True)
+    latitude = serializers.FloatField(read_only=True)
+    longitude = serializers.FloatField(read_only=True)
 
     class Meta:
         model = Restaurant
@@ -19,6 +21,8 @@ class RestaurantSerializer(serializers.ModelSerializer):
             "description",
             "address",
             "phone",
+            "latitude",
+            "longitude",
             "cuisine_ids",
             "rating",
             "review_count",

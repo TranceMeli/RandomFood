@@ -43,7 +43,7 @@ describe('API-Mapping', () => {
 
   it('mappt Restaurants', () => {
     const r = toRestaurant({
-      id: 'x', name: 'X', description: '', address: '', phone: '030 1', status: { is_open: false, open_until: null, next_open: 'Morgen ab 11:00' }, cuisine_ids: ['italian'], rating: 4.5, review_count: 10,
+      id: 'x', name: 'X', description: '', address: '', phone: '030 1', latitude: 52.52, longitude: 13.4, status: { is_open: false, open_until: null, next_open: 'Morgen ab 11:00' }, cuisine_ids: ['italian'], rating: 4.5, review_count: 10,
       delivery_fee: '2.49', min_order: '15.00', eta_min: 20, eta_max: 30, hours: [], hue: 1, emoji: '🍕',
     })
     expect(r).toMatchObject({ cuisineIds: ['italian'], deliveryFee: 2.49, minOrder: 15, reviewCount: 10, phone: '030 1' })

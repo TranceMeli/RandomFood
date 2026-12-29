@@ -97,7 +97,9 @@
         }
       ],
       "hue": 12,
-      "emoji": "🍕"
+      "emoji": "🍕",
+      "latitude": 52.5208,
+      "longitude": 13.4095
     },
     {
       "id": "wok-and-roll",
@@ -134,7 +136,9 @@
         }
       ],
       "hue": 28,
-      "emoji": "🍜"
+      "emoji": "🍜",
+      "latitude": 52.5163,
+      "longitude": 13.3777
     },
     {
       "id": "el-camino",
@@ -171,7 +175,9 @@
         }
       ],
       "hue": 45,
-      "emoji": "🌮"
+      "emoji": "🌮",
+      "latitude": 52.5309,
+      "longitude": 13.3845
     },
     {
       "id": "olive-garden-kitchen",
@@ -210,7 +216,9 @@
         }
       ],
       "hue": 95,
-      "emoji": "🫒"
+      "emoji": "🫒",
+      "latitude": 52.5219,
+      "longitude": 13.4132
     },
     {
       "id": "spice-house",
@@ -247,7 +255,9 @@
         }
       ],
       "hue": 35,
-      "emoji": "🍛"
+      "emoji": "🍛",
+      "latitude": 52.5301,
+      "longitude": 13.4448
     },
     {
       "id": "zur-linde",
@@ -284,7 +294,9 @@
         }
       ],
       "hue": 40,
-      "emoji": "🥨"
+      "emoji": "🥨",
+      "latitude": 52.4929,
+      "longitude": 13.4237
     },
     {
       "id": "burger-barn",
@@ -322,7 +334,9 @@
         }
       ],
       "hue": 5,
-      "emoji": "🍔"
+      "emoji": "🍔",
+      "latitude": 52.5072,
+      "longitude": 13.4785
     }
   ],
   "dishes": [
