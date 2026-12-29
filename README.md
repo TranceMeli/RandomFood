@@ -2,7 +2,7 @@
 
 RandomFood is a food delivery web app with a menu generator: you pick a cuisine, diet and budget, and the app puts together a complete menu from the dishes of **one** restaurant that you can order with a single click.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE) ![Python 3.13](https://img.shields.io/badge/Python%203.13-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Node 24](https://img.shields.io/badge/Node%2024-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white) ![Status: prototype](https://img.shields.io/badge/Status:%20prototype-E53935?style=for-the-badge&logo=rocket&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE) ![Python 3.13](https://img.shields.io/badge/Python%203.13-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Node 24](https://img.shields.io/badge/Node%2024-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white) ![Status: prototype](https://img.shields.io/badge/Status:%20prototype-E53935?style=for-the-badge&logo=rocket&logoColor=white) [![Test dashboard](https://img.shields.io/badge/Test%20dashboard-live-2E7D32?style=for-the-badge&logo=github&logoColor=white)](https://trancemeli.github.io/RandomFood/)
 
 > **Status:** Portfolio prototype; all seven development phases are done. Restaurants, dishes and prices are made-up test data, and payments are only simulated.
 
@@ -208,6 +208,8 @@ npx playwright test --project=desktop     # Chromium only (fastest)
 The E2E tests start their own backend (port 8866, fresh database in the temp folder) and frontend (port 5288); your development data stays untouched.
 
 ### Test dashboard
+
+**Live:** the latest results are published at <https://trancemeli.github.io/RandomFood/>.
 
 One command runs everything and builds a single HTML page from the results:
 
